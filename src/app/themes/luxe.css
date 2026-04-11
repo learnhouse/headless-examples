@@ -1,0 +1,307 @@
+/* ─────────────────────────────────────────
+   Theme styles are loaded here but scoped to
+   [data-theme="..."] so only one is visible.
+   ───────────────────────────────────────── */
+[data-theme="luxe"] body {
+  background: #faf6ed;
+  color: #1a1816;
+  font-family: var(--font-luxe), Georgia, serif;
+}
+
+[data-theme="luxe"] .t-header {
+  border-bottom: 1px solid #1a1816;
+  padding: 20px 0 22px;
+  margin-bottom: 40px;
+}
+
+[data-theme="luxe"] .t-header__logo {
+  font-size: 2rem;
+}
+
+[data-theme="luxe"] .t-header__name {
+  font-family: var(--font-luxe), serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  font-style: italic;
+}
+
+[data-theme="luxe"] .t-header__tag {
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  font-style: normal;
+  font-family: var(--font-corporate), sans-serif;
+}
+
+[data-theme="luxe"] .t-pill {
+  background: transparent;
+  border-bottom: 1px solid #1a1816;
+  border-radius: 0;
+  padding: 8px 0;
+  margin: 0 12px;
+  font-family: var(--font-corporate), sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+[data-theme="luxe"] .t-pill:hover {
+  background: transparent;
+  color: #8b4513;
+}
+
+[data-theme="luxe"] .t-hero {
+  text-align: center;
+  padding: 40px 0 60px;
+  border-bottom: 1px solid #1a1816;
+  margin-bottom: 50px;
+  position: relative;
+}
+
+[data-theme="luxe"] .t-hero::before {
+  content: "— Vol. I —";
+  display: block;
+  font-family: var(--font-luxe), serif;
+  font-style: italic;
+  font-size: 0.9rem;
+  opacity: 0.5;
+  margin-bottom: 24px;
+}
+
+[data-theme="luxe"] .t-hero__eyebrow {
+  color: #8b4513;
+  opacity: 1;
+  letter-spacing: 0.3em;
+  font-family: var(--font-corporate), sans-serif;
+  background: transparent;
+}
+
+[data-theme="luxe"] .t-hero__title {
+  font-family: var(--font-luxe), serif;
+  font-weight: 500;
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  font-style: italic;
+  letter-spacing: -0.015em;
+  line-height: 1;
+}
+
+[data-theme="luxe"] .t-hero__subtitle {
+  font-family: var(--font-luxe), serif;
+  font-style: italic;
+  font-size: 1.15rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+[data-theme="luxe"] .t-hero__stats {
+  justify-content: center;
+  margin-top: 24px;
+}
+
+[data-theme="luxe"] .t-stat__num {
+  font-family: var(--font-luxe), serif;
+  font-style: italic;
+}
+
+[data-theme="luxe"] .t-search {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #1a1816;
+  border-radius: 0;
+  padding: 14px 0;
+  max-width: 500px;
+  margin: 0 auto 50px;
+}
+
+[data-theme="luxe"] .t-search input {
+  font-family: var(--font-luxe), serif;
+  font-style: italic;
+  font-size: 1.05rem;
+}
+
+[data-theme="luxe"] .t-grid {
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 50px 40px;
+}
+
+[data-theme="luxe"] .t-card {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+[data-theme="luxe"] .t-card:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+[data-theme="luxe"] .t-card:hover .t-card__thumb img {
+  transform: scale(1.04);
+}
+
+[data-theme="luxe"] .t-card__thumb {
+  aspect-ratio: 4 / 5;
+  border-radius: 0;
+  margin-bottom: 20px;
+}
+
+[data-theme="luxe"] .t-card__thumb img {
+  transition: transform 0.7s var(--ease-out);
+}
+
+[data-theme="luxe"] .t-card__badge {
+  background: transparent;
+  border: 1px solid #faf6ed;
+  color: #faf6ed;
+  font-family: var(--font-corporate), sans-serif;
+  letter-spacing: 0.18em;
+}
+
+[data-theme="luxe"] .t-card__body {
+  padding: 0;
+}
+
+[data-theme="luxe"] .t-card__title {
+  font-family: var(--font-luxe), serif;
+  font-size: 1.6rem;
+  font-weight: 500;
+  font-style: italic;
+  letter-spacing: -0.015em;
+}
+
+[data-theme="luxe"] .t-card__desc {
+  font-family: var(--font-luxe), serif;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+[data-theme="luxe"] .t-tag {
+  background: transparent;
+  color: #8b4513;
+  border: none;
+  padding: 0;
+  font-family: var(--font-corporate), sans-serif;
+  font-size: 0.66rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+[data-theme="luxe"] .t-tag::after {
+  content: "·";
+  margin: 0 4px;
+  opacity: 0.5;
+}
+
+[data-theme="luxe"] .t-tag:last-child::after { content: none; }
+
+[data-theme="luxe"] .t-avatar {
+  background: #1a1816;
+  border: none;
+  font-family: var(--font-corporate), sans-serif;
+}
+
+[data-theme="luxe"] .t-detail-hero {
+  text-align: center;
+  padding: 40px 0;
+}
+
+[data-theme="luxe"] .t-detail-hero__title {
+  font-family: var(--font-luxe), serif;
+  font-style: italic;
+  font-weight: 500;
+}
+
+[data-theme="luxe"] .t-badge {
+  background: transparent;
+  border: 1px solid #1a1816;
+  border-radius: 0;
+  font-family: var(--font-corporate), sans-serif;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-size: 0.64rem;
+}
+
+[data-theme="luxe"] .t-chapter {
+  background: transparent;
+  border: none;
+  border-top: 1px solid rgba(26, 24, 22, 0.2);
+  border-bottom: 1px solid rgba(26, 24, 22, 0.2);
+  border-radius: 0;
+  margin-bottom: -1px;
+}
+
+[data-theme="luxe"] .t-chapter__title {
+  font-family: var(--font-luxe), serif;
+  font-style: italic;
+  font-size: 1.2rem;
+}
+
+[data-theme="luxe"] .t-chapter__num {
+  background: transparent;
+  font-family: var(--font-luxe), serif;
+  font-style: italic;
+  font-size: 1.3rem;
+  color: #8b4513;
+}
+
+[data-theme="luxe"] .t-side-card {
+  background: transparent;
+  border: none;
+  border-top: 1px solid rgba(26, 24, 22, 0.2);
+  border-radius: 0;
+  padding: 20px 0;
+}
+
+[data-theme="luxe"] .t-side-card__label {
+  font-family: var(--font-corporate), sans-serif;
+  letter-spacing: 0.2em;
+}
+
+[data-theme="luxe"] .t-enroll {
+  background: #1a1816;
+  color: #faf6ed;
+  font-family: var(--font-corporate), sans-serif;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  padding: 20px;
+  border-radius: 0;
+}
+
+[data-theme="luxe"] .av-sidebar,
+[data-theme="luxe"] .av-progress,
+[data-theme="luxe"] .av-bottomnav__btn {
+  background: transparent;
+  border: 1px solid rgba(26, 24, 22, 0.2);
+  border-radius: 0;
+}
+
+[data-theme="luxe"] .av-embed {
+  border-radius: 0;
+  border: 1px solid rgba(26, 24, 22, 0.2);
+}
+
+[data-theme="luxe"] .av-progress__arrow {
+  background: transparent;
+  border: 1px solid #1a1816;
+  border-radius: 0;
+  color: #1a1816;
+}
+
+[data-theme="luxe"] .av-progress__seg.is-active,
+[data-theme="luxe"] .av-progress__seg.is-done {
+  background: #1a1816;
+  opacity: 1;
+}
+
+[data-theme="luxe"] .av-bottomnav {
+  border-top: 1px solid #1a1816;
+}
+
+[data-theme="luxe"] .av-header__title {
+  font-family: var(--font-luxe), serif;
+  font-style: italic;
+  font-weight: 500;
+}

@@ -1,0 +1,258 @@
+/* ─────────────────────────────────────────
+   Theme styles are loaded here but scoped to
+   [data-theme="..."] so only one is visible.
+   ───────────────────────────────────────── */
+[data-theme="kids"] body {
+  background: #fff7e8;
+  color: #2d1b4e;
+  font-family: var(--font-kids), system-ui, sans-serif;
+}
+
+[data-theme="kids"] .shell::before {
+  content: "⭐";
+  position: fixed;
+  top: 15%;
+  left: 5%;
+  font-size: 3rem;
+  opacity: 0.25;
+  animation: wobble 4s infinite var(--ease-out);
+  pointer-events: none;
+  z-index: 0;
+}
+
+[data-theme="kids"] .shell::after {
+  content: "🎈";
+  position: fixed;
+  bottom: 10%;
+  right: 6%;
+  font-size: 3rem;
+  opacity: 0.3;
+  animation: wobble 5s infinite var(--ease-out);
+  animation-delay: -2s;
+  pointer-events: none;
+  z-index: 0;
+}
+
+[data-theme="kids"] body::before {
+  content: "🦄";
+  position: fixed;
+  top: 55%;
+  left: 4%;
+  font-size: 2.6rem;
+  opacity: 0.28;
+  animation: wobble 6s infinite var(--ease-out);
+  animation-delay: -1s;
+  pointer-events: none;
+  z-index: 0;
+}
+
+[data-theme="kids"] body::after {
+  content: "✨";
+  position: fixed;
+  top: 18%;
+  right: 7%;
+  font-size: 2.6rem;
+  opacity: 0.3;
+  animation: wobble 4.5s infinite var(--ease-out);
+  animation-delay: -3s;
+  pointer-events: none;
+  z-index: 0;
+}
+
+[data-theme="kids"] .t-header::before {
+  content: "🎨";
+  position: fixed;
+  bottom: 22%;
+  left: 7%;
+  font-size: 2.4rem;
+  opacity: 0.28;
+  animation: wobble 5.5s infinite var(--ease-out);
+  animation-delay: -0.5s;
+  pointer-events: none;
+  z-index: 0;
+}
+
+[data-theme="kids"] .t-header::after {
+  content: "🍭";
+  position: fixed;
+  top: 42%;
+  right: 5%;
+  font-size: 2.4rem;
+  opacity: 0.28;
+  animation: wobble 4.8s infinite var(--ease-out);
+  animation-delay: -1.5s;
+  pointer-events: none;
+  z-index: 0;
+}
+
+[data-theme="kids"] .t-page { position: relative; z-index: 1; }
+
+[data-theme="kids"] .t-header__logo {
+  font-size: 2.5rem;
+  display: inline-block;
+  animation: wobble 3s infinite var(--ease-out);
+}
+
+@keyframes wobble {
+  0%, 100% { transform: rotate(-5deg); }
+  50% { transform: rotate(8deg); }
+}
+
+[data-theme="kids"] .t-header__name {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: #ff6b9d;
+}
+
+[data-theme="kids"] .t-pill {
+  background: #fff;
+  border: 3px solid #2d1b4e;
+  box-shadow: 3px 3px 0 #2d1b4e;
+  border-radius: 999px;
+  font-weight: 800;
+}
+
+[data-theme="kids"] .t-pill:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 #2d1b4e;
+  background: #fff;
+}
+
+[data-theme="kids"] .t-hero__title {
+  font-weight: 900;
+  color: #2d1b4e;
+  text-shadow: 4px 4px 0 rgba(255, 200, 60, 0.6);
+}
+
+[data-theme="kids"] .t-hero__eyebrow {
+  background: #ff6b9d;
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 999px;
+  opacity: 1;
+}
+
+[data-theme="kids"] .t-stat__num {
+  font-size: 2.4rem;
+  color: #ff6b9d;
+}
+
+[data-theme="kids"] .t-search {
+  background: #fff;
+  border: 3px solid #2d1b4e;
+  box-shadow: 5px 5px 0 #2d1b4e;
+  border-radius: 999px;
+}
+
+[data-theme="kids"] .t-card {
+  background: #fff;
+  border: 4px solid #2d1b4e;
+  border-radius: 24px;
+  box-shadow: 6px 6px 0 #2d1b4e;
+  transition: all 0.2s var(--ease-spring);
+}
+
+[data-theme="kids"] .t-card:hover {
+  transform: translate(-3px, -3px) rotate(-0.5deg);
+  box-shadow: 9px 9px 0 #2d1b4e;
+}
+
+[data-theme="kids"] .t-card--i1 { transform: rotate(0.8deg); }
+
+[data-theme="kids"] .t-card--i2 { transform: rotate(-0.6deg); }
+
+[data-theme="kids"] .t-card--i3 { transform: rotate(0.4deg); }
+
+[data-theme="kids"] .t-card__badge {
+  background: #ff6b9d;
+  border: 2px solid #2d1b4e;
+  color: #fff;
+}
+
+[data-theme="kids"] .t-card__title {
+  font-weight: 900;
+  font-size: 1.2rem;
+}
+
+[data-theme="kids"] .t-tag {
+  background: #ffd56b;
+  color: #2d1b4e;
+  border: 2px solid #2d1b4e;
+  font-weight: 800;
+}
+
+[data-theme="kids"] .t-avatar {
+  background: #ff6b9d;
+  border: 2px solid #2d1b4e;
+}
+
+[data-theme="kids"] .t-detail-hero__title {
+  font-weight: 900;
+  text-shadow: 4px 4px 0 rgba(255, 200, 60, 0.6);
+}
+
+[data-theme="kids"] .t-chapter {
+  background: #fff;
+  border: 3px solid #2d1b4e;
+  border-radius: 18px;
+  box-shadow: 4px 4px 0 #2d1b4e;
+}
+
+[data-theme="kids"] .t-chapter__num {
+  background: #ffd56b;
+  border: 2px solid #2d1b4e;
+  color: #2d1b4e;
+  font-weight: 900;
+}
+
+[data-theme="kids"] .t-side-card {
+  background: #fff;
+  border: 3px solid #2d1b4e;
+  border-radius: 18px;
+  box-shadow: 4px 4px 0 #2d1b4e;
+}
+
+[data-theme="kids"] .t-enroll {
+  background: #ff6b9d;
+  border: 3px solid #2d1b4e;
+  border-radius: 999px;
+  box-shadow: 5px 5px 0 #2d1b4e;
+  font-weight: 900;
+  font-size: 1.1rem;
+}
+
+[data-theme="kids"] .av-embed {
+  border: 4px solid #2d1b4e;
+  box-shadow: 6px 6px 0 #2d1b4e;
+  border-radius: 20px;
+}
+
+[data-theme="kids"] .av-sidebar {
+  background: #fff;
+  border: 3px solid #2d1b4e;
+  box-shadow: 4px 4px 0 #2d1b4e;
+  border-radius: 18px;
+}
+
+[data-theme="kids"] .av-progress {
+  background: #fff;
+  border: 3px solid #2d1b4e;
+  border-radius: 999px;
+}
+
+[data-theme="kids"] .av-progress__seg.is-done {
+  background: #ff6b9d;
+  opacity: 1;
+}
+
+[data-theme="kids"] .av-progress__seg.is-active {
+  background: #2d1b4e;
+  opacity: 1;
+}
+
+[data-theme="kids"] .av-bottomnav__btn {
+  background: #fff;
+  border: 3px solid #2d1b4e;
+  box-shadow: 3px 3px 0 #2d1b4e;
+  border-radius: 14px;
+}

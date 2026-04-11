@@ -1,0 +1,305 @@
+/* ─────────────────────────────────────────
+   VR theme — Apple Vision Pro / visionOS look.
+   Everything here is rendered inside the floating
+   dark-glass window projected into 3D space by
+   CSS3DRenderer (see vr-scene.tsx). Keep colors
+   light on translucent surfaces.
+   ───────────────────────────────────────── */
+
+[data-theme="vr"] body {
+  background: transparent;
+  color: #f5f5f7;
+  font-family:
+    -apple-system, "SF Pro Display", "SF Pro Text", system-ui,
+    BlinkMacSystemFont, sans-serif;
+  overflow-x: hidden;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+}
+
+[data-theme="vr"] .shell--vr {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+/* The page is already inside the glass pane — don't double up. */
+[data-theme="vr"] .t-page {
+  background: transparent;
+  border-radius: 0;
+  padding: 28px 36px 40px;
+  color: #f5f5f7;
+  max-width: none;
+}
+
+[data-theme="vr"] .t-header {
+  padding: 4px 0 28px;
+}
+
+[data-theme="vr"] .t-header__logo {
+  font-size: 1.8rem;
+  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.4));
+}
+
+[data-theme="vr"] .t-header__name {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: none;
+  -webkit-background-clip: unset;
+  background-clip: unset;
+  letter-spacing: -0.015em;
+}
+
+[data-theme="vr"] .t-header__tag {
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 0.08em;
+}
+
+[data-theme="vr"] .t-pill {
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  font-weight: 500;
+  padding: 7px 14px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  transition: background 0.2s ease;
+}
+
+[data-theme="vr"] .t-pill:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+[data-theme="vr"] .t-pill--muted {
+  opacity: 0.55;
+}
+
+[data-theme="vr"] .t-hero {
+  padding: 16px 0 30px;
+}
+
+[data-theme="vr"] .t-hero__eyebrow {
+  color: rgba(255, 255, 255, 0.55);
+  letter-spacing: 0.16em;
+  opacity: 1;
+  font-weight: 600;
+}
+
+[data-theme="vr"] .t-hero__title {
+  background: none;
+  -webkit-background-clip: unset;
+  background-clip: unset;
+  color: #ffffff;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.4);
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+[data-theme="vr"] .t-hero__subtitle {
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 1.02rem;
+}
+
+[data-theme="vr"] .t-stat__num {
+  color: #ffffff;
+  text-shadow: none;
+  font-weight: 700;
+}
+
+[data-theme="vr"] .t-stat__label {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+[data-theme="vr"] .t-search {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+[data-theme="vr"] .t-search:focus-within {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+[data-theme="vr"] .t-search svg {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+[data-theme="vr"] .t-search input {
+  color: #ffffff;
+  font-family: inherit;
+}
+
+[data-theme="vr"] .t-search input::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+[data-theme="vr"] .t-grid {
+  gap: 18px;
+}
+
+[data-theme="vr"] .t-card {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 22px;
+  backdrop-filter: blur(28px) saturate(150%);
+  -webkit-backdrop-filter: blur(28px) saturate(150%);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.08) inset,
+    0 20px 60px rgba(0, 0, 0, 0.35);
+  transition:
+    transform 0.35s var(--ease-out),
+    background 0.35s var(--ease-out),
+    border-color 0.35s var(--ease-out),
+    box-shadow 0.35s var(--ease-out);
+}
+
+[data-theme="vr"] .t-card:hover {
+  transform: translateY(-4px) scale(1.015);
+  background: rgba(255, 255, 255, 0.13);
+  border-color: rgba(255, 255, 255, 0.24);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.14) inset,
+    0 30px 80px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="vr"] .t-card__badge {
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+[data-theme="vr"] .t-card__title {
+  color: #ffffff;
+  letter-spacing: -0.015em;
+  font-weight: 600;
+}
+
+[data-theme="vr"] .t-card__desc {
+  color: rgba(255, 255, 255, 0.6);
+  font-family: inherit;
+}
+
+[data-theme="vr"] .t-card__date {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+[data-theme="vr"] .t-tag {
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 0.65rem;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  font-weight: 500;
+}
+
+[data-theme="vr"] .t-avatar {
+  background: #334155;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.4);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+[data-theme="vr"] .t-chapter {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+}
+
+[data-theme="vr"] .t-chapter__num {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+[data-theme="vr"] .t-side-card {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+}
+
+[data-theme="vr"] .t-enroll {
+  background: #ffffff;
+  color: #0a0a0a;
+  text-transform: none;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+  border-radius: 999px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+[data-theme="vr"] .t-enroll:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="vr"] .t-detail-hero__title {
+  background: none;
+  -webkit-background-clip: unset;
+  background-clip: unset;
+  color: #ffffff;
+}
+
+[data-theme="vr"] .av-sidebar {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 22px;
+}
+
+[data-theme="vr"] .av-sidebar__item:hover,
+[data-theme="vr"] .av-sidebar__item.is-active {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+[data-theme="vr"] .av-progress {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+}
+
+[data-theme="vr"] .av-progress__arrow {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+[data-theme="vr"] .av-progress__seg {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+[data-theme="vr"] .av-progress__seg.is-active {
+  background: #ffffff;
+  opacity: 1;
+  box-shadow: 0 0 14px rgba(255, 255, 255, 0.55);
+}
+
+[data-theme="vr"] .av-progress__seg.is-done {
+  background: rgba(255, 255, 255, 0.55);
+}
+
+[data-theme="vr"] .av-embed {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 20px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="vr"] .av-bottomnav {
+  border-top-color: rgba(255, 255, 255, 0.12);
+}
+
+[data-theme="vr"] .av-bottomnav__btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}

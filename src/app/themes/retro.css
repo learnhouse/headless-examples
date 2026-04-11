@@ -1,0 +1,233 @@
+/* ─────────────────────────────────────────
+   Theme styles are loaded here but scoped to
+   [data-theme="..."] so only one is visible.
+   ───────────────────────────────────────── */
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+[data-theme="retro"] body {
+  background: #0a120a;
+  color: #4aff7a;
+  font-family: var(--font-retro), "Courier New", monospace;
+  font-size: 1.08rem;
+  position: relative;
+}
+
+[data-theme="retro"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0) 0,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 50, 0, 0.3) 2px,
+    rgba(0, 50, 0, 0.3) 4px
+  );
+  z-index: 9996;
+}
+
+[data-theme="retro"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 40%,
+    rgba(0, 0, 0, 0.55) 100%
+  );
+  z-index: 9997;
+}
+
+[data-theme="retro"] .t-page {
+  text-shadow: 0 0 5px rgba(74, 255, 122, 0.6);
+}
+
+[data-theme="retro"] .t-header__name,
+[data-theme="retro"] .t-header__tag,
+[data-theme="retro"] .t-hero__title,
+[data-theme="retro"] .t-hero__subtitle,
+[data-theme="retro"] .t-card__title,
+[data-theme="retro"] .t-card__desc,
+[data-theme="retro"] .t-chapter__title,
+[data-theme="retro"] .t-detail-hero__title,
+[data-theme="retro"] .t-detail-hero__desc {
+  color: #4aff7a;
+  font-family: var(--font-retro), monospace;
+  font-weight: 400;
+}
+
+[data-theme="retro"] .t-header__name {
+  font-size: 1.5rem;
+}
+
+[data-theme="retro"] .t-pill {
+  background: transparent;
+  border: 1px solid #4aff7a;
+  color: #4aff7a;
+  border-radius: 0;
+  font-family: var(--font-retro), monospace;
+}
+
+[data-theme="retro"] .t-pill::before { content: "[ "; }
+
+[data-theme="retro"] .t-pill::after { content: " ]"; }
+
+[data-theme="retro"] .t-pill:hover {
+  background: #4aff7a;
+  color: #0a120a;
+}
+
+[data-theme="retro"] .t-hero__title {
+  font-size: 2.4rem;
+  letter-spacing: 0.02em;
+}
+
+[data-theme="retro"] .t-hero__title::after {
+  content: "_";
+  animation: blink 1s infinite step-end;
+}
+
+[data-theme="retro"] .t-hero__eyebrow {
+  color: #4aff7a;
+  opacity: 0.7;
+  font-family: var(--font-retro), monospace;
+  background: transparent;
+}
+
+[data-theme="retro"] .t-stat__num {
+  color: #4aff7a;
+  font-family: var(--font-retro), monospace;
+}
+
+[data-theme="retro"] .t-search {
+  background: transparent;
+  border: 1px solid #4aff7a;
+  border-radius: 0;
+  padding: 8px 14px;
+}
+
+[data-theme="retro"] .t-search::before {
+  content: "> ";
+  color: #4aff7a;
+}
+
+[data-theme="retro"] .t-search input {
+  color: #4aff7a;
+  font-family: var(--font-retro), monospace;
+  font-size: 1.05rem;
+}
+
+[data-theme="retro"] .t-search input::placeholder {
+  color: rgba(74, 255, 122, 0.5);
+}
+
+[data-theme="retro"] .t-card {
+  background: transparent;
+  border: 1px solid #4aff7a;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+[data-theme="retro"] .t-card:hover {
+  background: rgba(74, 255, 122, 0.08);
+  transform: none;
+  box-shadow: 0 0 20px rgba(74, 255, 122, 0.4);
+}
+
+[data-theme="retro"] .t-card__thumb {
+  filter: grayscale(1) brightness(0.6) contrast(1.4)
+    sepia(1) hue-rotate(60deg) saturate(8);
+  border-bottom: 1px solid #4aff7a;
+}
+
+[data-theme="retro"] .t-card__badge {
+  background: #4aff7a;
+  color: #0a120a;
+  border-radius: 0;
+  border: none;
+  font-family: var(--font-retro), monospace;
+}
+
+[data-theme="retro"] .t-tag {
+  background: transparent;
+  border: 1px solid #4aff7a;
+  color: #4aff7a;
+  border-radius: 0;
+  font-family: var(--font-retro), monospace;
+}
+
+[data-theme="retro"] .t-tag::before { content: "#"; }
+
+[data-theme="retro"] .t-avatar {
+  background: transparent;
+  border: 1px solid #4aff7a;
+  color: #4aff7a;
+}
+
+[data-theme="retro"] .t-chapter {
+  background: transparent;
+  border: 1px solid #4aff7a;
+  border-radius: 0;
+}
+
+[data-theme="retro"] .t-chapter__num {
+  background: #4aff7a;
+  color: #0a120a;
+  border-radius: 0;
+}
+
+[data-theme="retro"] .t-side-card {
+  background: transparent;
+  border: 1px solid #4aff7a;
+  border-radius: 0;
+}
+
+[data-theme="retro"] .t-enroll {
+  background: #4aff7a;
+  color: #0a120a;
+  border-radius: 0;
+  font-family: var(--font-retro), monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+[data-theme="retro"] .t-enroll::before { content: "> "; }
+
+[data-theme="retro"] .av-sidebar,
+[data-theme="retro"] .av-progress,
+[data-theme="retro"] .av-bottomnav__btn,
+[data-theme="retro"] .av-embed {
+  background: transparent;
+  border: 1px solid #4aff7a;
+  border-radius: 0;
+}
+
+[data-theme="retro"] .av-progress__arrow {
+  background: transparent;
+  border: 1px solid #4aff7a;
+  color: #4aff7a;
+  border-radius: 0;
+}
+
+[data-theme="retro"] .av-progress__seg {
+  background: rgba(74, 255, 122, 0.2);
+  border-radius: 0;
+}
+
+[data-theme="retro"] .av-progress__seg.is-done,
+[data-theme="retro"] .av-progress__seg.is-active {
+  background: #4aff7a;
+}
+
+[data-theme="retro"] .av-sidebar__item:hover,
+[data-theme="retro"] .av-sidebar__item.is-active {
+  background: rgba(74, 255, 122, 0.1);
+}
+
+[data-theme="retro"] .av-bottomnav {
+  border-top-color: #4aff7a;
+}
