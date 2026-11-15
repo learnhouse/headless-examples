@@ -60,7 +60,10 @@ const SDK_EXAMPLE = `npm install @learnhouse/sdk @learnhouse/react
 // On your server: typed API client, token stays out of the browser
 import { createClient } from "@learnhouse/sdk";
 
-const lh = createClient({ baseUrl: process.env.LEARNHOUSE_API_URL, token: process.env.LEARNHOUSE_API_TOKEN });
+const lh = createClient({
+  baseUrl: process.env.LEARNHOUSE_API_URL,
+  token: process.env.LEARNHOUSE_API_TOKEN,
+});
 const courses = await lh.courses.list(ORG, { limit: 12 });
 const activity = await lh.activities.get("activity_...");
 
