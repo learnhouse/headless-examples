@@ -1,0 +1,962 @@
+/* ─────────────────────────────────────────
+   Cohort (cohort demo): a weekly unlock schedule.
+   Everything scoped under [data-theme="cohort"].
+   ───────────────────────────────────────── */
+
+[data-theme="cohort"] {
+  --co-bg: #faf9fd;
+  --co-paper: #ffffff;
+  --co-ink: #1c1530;
+  --co-ink-2: #463d5e;
+  --co-muted: #776f8c;
+  --co-line: #e9e5f2;
+  --co-line-2: #d6d0e4;
+  --co-soft: #f3f0fa;
+  --co-accent: #7c3aed;
+  --co-accent-ink: #6425d0;
+  --co-accent-soft: #f1eafe;
+  --co-deep: #2a1259;
+  --co-green: #16a34a;
+  --co-green-soft: #e9f8ee;
+  --co-radius: 16px;
+  --co-head: var(--font-mobile), system-ui, sans-serif;
+  --co-body: var(--font-landing), system-ui, sans-serif;
+
+  --lh-text: var(--co-ink);
+  --lh-muted: var(--co-muted);
+  --lh-bg: #ffffff;
+  --lh-surface: var(--co-soft);
+  --lh-border: var(--co-line);
+  --lh-accent: var(--co-accent);
+  --lh-accent-contrast: #ffffff;
+  --lh-success: var(--co-green);
+  --lh-radius: 12px;
+  --lh-font: var(--co-body);
+  --lh-font-heading: var(--co-head);
+  --lh-size: 1rem;
+  --lh-leading: 1.7;
+}
+
+[data-theme="cohort"] body {
+  background: var(--co-bg);
+  color: var(--co-ink);
+  font-family: var(--co-body);
+  -webkit-font-smoothing: antialiased;
+}
+[data-theme="cohort"] :focus-visible {
+  outline: 2px solid var(--co-accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+[data-theme="cohort"].co-lock {
+  overflow: hidden;
+}
+
+[data-theme="cohort"] .co-root {
+  min-height: 100vh;
+  overflow-x: clip;
+}
+[data-theme="cohort"] .co-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+[data-theme="cohort"] .co-skip {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  z-index: 10002;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--co-ink);
+  color: #fff;
+  font-weight: 600;
+}
+[data-theme="cohort"] .co-skip:focus {
+  top: 12px;
+}
+[data-theme="cohort"] .co-demo-back {
+  top: auto;
+  left: auto;
+  right: 20px;
+  bottom: 20px;
+}
+
+/* ───────── Header ───────── */
+
+[data-theme="cohort"] .co-top {
+  border-bottom: 1px solid var(--co-line);
+  background: var(--co-paper);
+}
+[data-theme="cohort"] .co-top__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 12px 24px;
+}
+[data-theme="cohort"] .co-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--co-head);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--co-ink);
+  text-decoration: none;
+  letter-spacing: -0.02em;
+}
+[data-theme="cohort"] .co-brand__mark {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--co-accent);
+  color: #fff;
+}
+
+/* ───────── Primitives ───────── */
+
+[data-theme="cohort"] .co-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--co-accent-ink);
+}
+[data-theme="cohort"] .co-title {
+  margin: 0;
+  font-family: var(--co-head);
+  font-size: clamp(1.9rem, 4.5vw, 2.9rem);
+  line-height: 1.08;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+[data-theme="cohort"] .co-lede {
+  margin: 14px 0 0;
+  max-width: 62ch;
+  font-size: 1.08rem;
+  line-height: 1.6;
+  color: var(--co-ink-2);
+}
+[data-theme="cohort"] .co-h2 {
+  margin: 0 0 16px;
+  font-family: var(--co-head);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+[data-theme="cohort"] .co-muted {
+  margin: 0;
+  color: var(--co-muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+[data-theme="cohort"] .co-error {
+  padding: 16px;
+  border-radius: 12px;
+  background: #fdeeee;
+  color: #a12121;
+}
+[data-theme="cohort"] .co-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--co-accent);
+  border-radius: 12px;
+  background: var(--co-accent);
+  color: #fff;
+  font: inherit;
+  font-weight: 650;
+  font-size: 0.95rem;
+  text-decoration: none;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+[data-theme="cohort"] .co-btn:hover {
+  background: var(--co-accent-ink);
+}
+[data-theme="cohort"] .co-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+[data-theme="cohort"] .co-btn--ghost {
+  background: var(--co-paper);
+  border-color: var(--co-line-2);
+  color: var(--co-ink);
+}
+[data-theme="cohort"] .co-btn--ghost:hover {
+  background: var(--co-soft);
+}
+[data-theme="cohort"] .co-btn--light {
+  background: #fff;
+  border-color: #fff;
+  color: var(--co-deep);
+}
+[data-theme="cohort"] .co-btn--light:hover {
+  background: var(--co-accent-soft);
+}
+[data-theme="cohort"] .co-btn--block {
+  width: 100%;
+}
+[data-theme="cohort"] .co-linkbtn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--co-accent-ink);
+  font: inherit;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+[data-theme="cohort"] .co-iconbtn {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--co-line-2);
+  border-radius: 12px;
+  background: var(--co-paper);
+  color: var(--co-ink);
+  cursor: pointer;
+}
+[data-theme="cohort"] .co-iconbtn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+[data-theme="cohort"] .co-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+[data-theme="cohort"] .co-pill--open {
+  background: var(--co-accent-soft);
+  color: var(--co-accent-ink);
+}
+[data-theme="cohort"] .co-pill--done {
+  background: var(--co-green-soft);
+  color: #11803a;
+}
+[data-theme="cohort"] .co-pill--locked {
+  background: var(--co-soft);
+  color: var(--co-muted);
+}
+
+[data-theme="cohort"] .co-skel {
+  border-radius: 14px;
+  background: linear-gradient(90deg, #eeebf5, #f7f5fb, #eeebf5);
+  background-size: 200% 100%;
+  animation: co-shimmer 1.4s ease-in-out infinite;
+  margin-bottom: 14px;
+}
+[data-theme="cohort"] .co-skel--title {
+  height: 48px;
+  width: 60%;
+  margin-top: 24px;
+}
+[data-theme="cohort"] .co-skel--card {
+  height: 200px;
+}
+[data-theme="cohort"] .co-skel--row {
+  height: 88px;
+}
+@keyframes co-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* ───────── Setup ───────── */
+
+[data-theme="cohort"] .co-setup,
+[data-theme="cohort"] .co-page {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 24px 96px;
+}
+[data-theme="cohort"] .co-intro {
+  padding: 48px 0 36px;
+}
+[data-theme="cohort"] .co-joined {
+  margin-bottom: 36px;
+}
+[data-theme="cohort"] .co-joined__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+[data-theme="cohort"] .co-joined__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
+  border: 1px solid var(--co-line);
+  border-left: 4px solid var(--co-accent);
+  border-radius: 12px;
+  background: var(--co-paper);
+  color: var(--co-ink);
+  text-decoration: none;
+}
+[data-theme="cohort"] .co-joined__item > span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+[data-theme="cohort"] .co-joined__item:hover {
+  border-color: var(--co-line-2);
+  border-left-color: var(--co-accent);
+}
+
+[data-theme="cohort"] .co-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+[data-theme="cohort"] .co-picks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+[data-theme="cohort"] .co-pick {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 1.5px solid var(--co-line);
+  border-radius: 14px;
+  background: var(--co-paper);
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+[data-theme="cohort"] .co-pick:hover {
+  border-color: var(--co-line-2);
+}
+[data-theme="cohort"] .co-pick.is-on {
+  border-color: var(--co-accent);
+  box-shadow: 0 0 0 3px var(--co-accent-soft);
+}
+[data-theme="cohort"] .co-pick:has(input:focus-visible) {
+  outline: 2px solid var(--co-accent);
+  outline-offset: 2px;
+}
+[data-theme="cohort"] .co-pick input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+[data-theme="cohort"] .co-pick img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 7;
+  object-fit: cover;
+  background: var(--co-soft);
+}
+[data-theme="cohort"] .co-pick__text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px 14px;
+  font-size: 0.93rem;
+  line-height: 1.3;
+}
+[data-theme="cohort"] .co-pick__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--co-green);
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+[data-theme="cohort"] .co-pick--skel {
+  height: 150px;
+  background: linear-gradient(90deg, #eeebf5, #f7f5fb, #eeebf5);
+  background-size: 200% 100%;
+  animation: co-shimmer 1.4s ease-in-out infinite;
+  border: 0;
+}
+
+[data-theme="cohort"] .co-form__side {
+  position: sticky;
+  top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px;
+  border: 1px solid var(--co-line);
+  border-radius: var(--co-radius);
+  background: var(--co-paper);
+}
+[data-theme="cohort"] .co-form__side .co-h2 {
+  margin-bottom: 0;
+}
+[data-theme="cohort"] .co-date {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 650;
+  color: var(--co-ink-2);
+}
+[data-theme="cohort"] .co-date input {
+  height: 46px;
+  padding: 0 12px;
+  border: 1px solid var(--co-line-2);
+  border-radius: 12px;
+  background: var(--co-paper);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--co-ink);
+}
+[data-theme="cohort"] .co-date input:focus {
+  outline: none;
+  border-color: var(--co-accent);
+  box-shadow: 0 0 0 3px var(--co-accent-soft);
+}
+[data-theme="cohort"] .co-date__hint {
+  font-size: 0.82rem;
+}
+[data-theme="cohort"] .co-preview {
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--co-soft);
+}
+[data-theme="cohort"] .co-preview__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+[data-theme="cohort"] .co-preview__list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+[data-theme="cohort"] .co-preview__list li {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: baseline;
+  font-size: 0.85rem;
+}
+[data-theme="cohort"] .co-preview__wk {
+  font-family: var(--co-head);
+  font-weight: 700;
+  color: var(--co-accent-ink);
+}
+[data-theme="cohort"] .co-preview__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--co-ink-2);
+}
+[data-theme="cohort"] .co-preview__date {
+  color: var(--co-muted);
+  font-variant-numeric: tabular-nums;
+}
+[data-theme="cohort"] .co-preview--skel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+[data-theme="cohort"] .co-preview--skel span {
+  height: 12px;
+  border-radius: 6px;
+  background: #e8e3f3;
+}
+
+/* ───────── Schedule ───────── */
+
+[data-theme="cohort"] .co-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 24px;
+  color: var(--co-muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+[data-theme="cohort"] .co-back:hover {
+  color: var(--co-ink);
+}
+[data-theme="cohort"] .co-head {
+  padding: 20px 0 24px;
+}
+[data-theme="cohort"] .co-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin: 14px 0 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--co-accent-soft);
+  color: var(--co-ink-2);
+  font-size: 0.9rem;
+}
+[data-theme="cohort"] .co-note svg {
+  color: var(--co-accent);
+}
+
+[data-theme="cohort"] .co-edit {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 520px;
+  margin: 0 0 24px;
+  padding: 20px;
+  border: 1px solid var(--co-line);
+  border-radius: var(--co-radius);
+  background: var(--co-paper);
+}
+[data-theme="cohort"] .co-edit__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+[data-theme="cohort"] .co-edit__leave {
+  margin-left: auto;
+  color: #b42318;
+}
+
+[data-theme="cohort"] .co-now {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 28px;
+  padding: 28px;
+  border-radius: 22px;
+  background:
+    radial-gradient(120% 140% at 100% 0%, #9b5cf6 0%, transparent 55%),
+    linear-gradient(135deg, #3b1784, var(--co-deep));
+  color: #fff;
+  box-shadow: 0 30px 60px -36px rgba(42, 18, 89, 0.8);
+}
+[data-theme="cohort"] .co-now__main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+[data-theme="cohort"] .co-now__label {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #d8c8fd;
+}
+[data-theme="cohort"] .co-now__title {
+  margin: 0;
+  font-family: var(--co-head);
+  font-size: clamp(1.5rem, 3.4vw, 2.1rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+[data-theme="cohort"] .co-now__detail {
+  margin: 0;
+  color: #e6dcfe;
+}
+[data-theme="cohort"] .co-now__behind {
+  margin: 0;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 0.85rem;
+}
+[data-theme="cohort"] .co-now .co-btn {
+  margin-top: 8px;
+  max-width: 100%;
+}
+[data-theme="cohort"] .co-now__stats {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+}
+[data-theme="cohort"] .co-now__stats > div {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+[data-theme="cohort"] .co-now__stats dt {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #cbb6fb;
+}
+[data-theme="cohort"] .co-now__stats dd {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 0 0;
+  font-family: var(--co-head);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+[data-theme="cohort"] .co-ring {
+  --p: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: conic-gradient(#fff calc(var(--p) * 1%), rgba(255, 255, 255, 0.2) 0);
+  -webkit-mask: radial-gradient(circle, transparent 7px, #000 8px);
+  mask: radial-gradient(circle, transparent 7px, #000 8px);
+}
+
+[data-theme="cohort"] .co-timeline {
+  margin-top: 40px;
+}
+[data-theme="cohort"] .co-weeks {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+[data-theme="cohort"] .co-weeks::before {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 16px;
+  bottom: 16px;
+  width: 2px;
+  background: var(--co-line-2);
+}
+[data-theme="cohort"] .co-week {
+  position: relative;
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 16px;
+  padding-bottom: 14px;
+}
+[data-theme="cohort"] .co-week__node {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-top: 16px;
+  border-radius: 50%;
+  background: var(--co-bg);
+  color: var(--co-accent);
+}
+[data-theme="cohort"] .co-week.is-done .co-week__node {
+  color: var(--co-green);
+}
+[data-theme="cohort"] .co-week.is-locked .co-week__node {
+  background: var(--co-soft);
+  border: 2px solid var(--co-line-2);
+  color: var(--co-muted);
+}
+[data-theme="cohort"] .co-week__card {
+  border: 1px solid var(--co-line);
+  border-radius: var(--co-radius);
+  background: var(--co-paper);
+  overflow: hidden;
+}
+[data-theme="cohort"] .co-week.is-current .co-week__card {
+  border-color: var(--co-accent);
+  box-shadow: 0 0 0 3px var(--co-accent-soft);
+}
+[data-theme="cohort"] .co-week.is-locked .co-week__card {
+  background: transparent;
+  border-style: dashed;
+}
+[data-theme="cohort"] .co-week__head {
+  padding: 16px 20px;
+}
+[data-theme="cohort"] .co-week__when {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-bottom: 4px;
+  font-size: 0.8rem;
+}
+[data-theme="cohort"] .co-week__n {
+  font-family: var(--co-head);
+  font-weight: 700;
+  color: var(--co-accent-ink);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+[data-theme="cohort"] .co-week.is-locked .co-week__n {
+  color: var(--co-muted);
+}
+[data-theme="cohort"] .co-week__dates {
+  color: var(--co-muted);
+  font-variant-numeric: tabular-nums;
+}
+[data-theme="cohort"] .co-week__title {
+  margin: 0;
+  font-family: var(--co-head);
+  font-size: 1.15rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+[data-theme="cohort"] .co-week.is-locked .co-week__title {
+  color: var(--co-ink-2);
+}
+[data-theme="cohort"] .co-week__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+[data-theme="cohort"] .co-week__toggle:hover {
+  color: var(--co-accent-ink);
+}
+[data-theme="cohort"] .co-caret {
+  flex: none;
+  color: var(--co-muted);
+  transition: transform 0.2s;
+}
+[data-theme="cohort"] .co-week__toggle[aria-expanded="true"] .co-caret {
+  transform: rotate(180deg);
+}
+[data-theme="cohort"] .co-week__desc {
+  margin: 4px 0 0;
+  color: var(--co-muted);
+  font-size: 0.9rem;
+}
+[data-theme="cohort"] .co-week__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin-top: 10px;
+  font-size: 0.82rem;
+  color: var(--co-muted);
+}
+[data-theme="cohort"] .co-lessons {
+  margin: 0;
+  padding: 4px 12px 12px;
+  list-style: none;
+  border-top: 1px solid var(--co-line);
+}
+[data-theme="cohort"] .co-lesson {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 11px 8px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  font: inherit;
+  font-size: 0.95rem;
+  text-align: left;
+  color: var(--co-ink);
+  cursor: pointer;
+}
+[data-theme="cohort"] .co-lesson:hover {
+  background: var(--co-soft);
+}
+[data-theme="cohort"] .co-lesson__check {
+  display: grid;
+  color: var(--co-line-2);
+}
+[data-theme="cohort"] .co-lesson.is-done .co-lesson__check {
+  color: var(--co-green);
+}
+[data-theme="cohort"] .co-lesson.is-done .co-lesson__name {
+  color: var(--co-muted);
+}
+[data-theme="cohort"] .co-lesson__go {
+  color: var(--co-muted);
+}
+
+/* ───────── Lesson side panel ───────── */
+
+[data-theme="cohort"] .co-panel {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(720px, 100vw);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid var(--co-line);
+  background: var(--co-paper);
+  color: var(--co-ink);
+  box-shadow: -30px 0 80px -30px rgba(28, 21, 48, 0.45);
+}
+[data-theme="cohort"] .co-panel::backdrop {
+  background: rgba(28, 21, 48, 0.4);
+}
+[data-theme="cohort"] .co-panel[open] {
+  animation: co-slide 0.25s ease-out;
+}
+@keyframes co-slide {
+  from {
+    transform: translateX(40px);
+    opacity: 0;
+  }
+}
+[data-theme="cohort"] .co-panel__inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+[data-theme="cohort"] .co-panel__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid var(--co-line);
+}
+[data-theme="cohort"] .co-panel__title {
+  margin: 0;
+  font-family: var(--co-head);
+  font-size: 1.5rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+[data-theme="cohort"] .co-panel__body {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 8px 28px 32px;
+}
+[data-theme="cohort"] .co-panel__loading {
+  padding-top: 20px;
+}
+[data-theme="cohort"] .co-panel__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 24px;
+  border-top: 1px solid var(--co-line);
+  background: var(--co-soft);
+}
+[data-theme="cohort"] .co-panel__nav {
+  display: flex;
+  gap: 8px;
+}
+
+/* ───────── Responsive ───────── */
+
+@media (max-width: 860px) {
+  [data-theme="cohort"] .co-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-theme="cohort"] .co-form__side {
+    position: static;
+  }
+  [data-theme="cohort"] .co-now {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  [data-theme="cohort"] .co-top__inner {
+    padding: 10px 16px;
+  }
+  [data-theme="cohort"] .co-setup,
+  [data-theme="cohort"] .co-page {
+    padding: 0 16px 88px;
+  }
+  [data-theme="cohort"] .co-intro {
+    padding: 28px 0 24px;
+  }
+  [data-theme="cohort"] .co-picks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-theme="cohort"] .co-form__side {
+    padding: 18px;
+  }
+  [data-theme="cohort"] .co-now {
+    padding: 22px 18px;
+    border-radius: 18px;
+  }
+  [data-theme="cohort"] .co-week {
+    grid-template-columns: 24px minmax(0, 1fr);
+    gap: 10px;
+  }
+  [data-theme="cohort"] .co-weeks::before {
+    left: 11px;
+  }
+  [data-theme="cohort"] .co-week__node {
+    width: 24px;
+    height: 24px;
+  }
+  [data-theme="cohort"] .co-week__head {
+    padding: 14px 14px;
+  }
+  [data-theme="cohort"] .co-lessons {
+    padding: 4px 6px 8px;
+  }
+  [data-theme="cohort"] .co-panel__head {
+    padding: 16px;
+  }
+  [data-theme="cohort"] .co-panel__title {
+    font-size: 1.25rem;
+  }
+  [data-theme="cohort"] .co-panel__body {
+    padding: 4px 16px 24px;
+  }
+  [data-theme="cohort"] .co-panel__foot {
+    padding: 12px 16px;
+  }
+  [data-theme="cohort"] .co-top__edit {
+    min-height: 38px;
+    padding: 0 12px;
+    font-size: 0.85rem;
+  }
+  [data-theme="cohort"] .co-demo-back {
+    right: 14px;
+    bottom: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme="cohort"] *,
+  [data-theme="cohort"] *::before,
+  [data-theme="cohort"] *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

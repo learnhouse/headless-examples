@@ -286,12 +286,6 @@
   background: rgba(255, 255, 255, 0.55);
 }
 
-[data-theme="vr"] .av-embed {
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 20px;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-}
-
 [data-theme="vr"] .av-bottomnav {
   border-top-color: rgba(255, 255, 255, 0.12);
 }
@@ -302,4 +296,29 @@
   color: #ffffff;
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
+}
+
+/* ── Natively rendered lessons ── */
+[data-theme="vr"] {
+  --lh-text: #f5f5f7;
+  --lh-muted: rgba(245, 245, 247, 0.6);
+  --lh-bg: rgba(255, 255, 255, 0.04);
+  --lh-surface: rgba(255, 255, 255, 0.08);
+  --lh-border: rgba(255, 255, 255, 0.14);
+  --lh-accent: #80e0ff;
+  --lh-accent-contrast: #0a0520;
+  --lh-radius: 16px;
+}
+
+[data-theme="vr"] .av-lesson {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 20px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(20px);
+}
+[data-theme="vr"] .celebrate__toast {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
 }

@@ -4,12 +4,17 @@ import { useEffect, useState } from "react";
 import type { Course } from "@/lib/api";
 import CoursesGrid from "@/components/courses-grid";
 import ThemeShell from "@/components/theme-shell";
+import RetroTerminal from "@/components/themes/retro-terminal";
+import { useTheme } from "@/components/theme-provider";
 
 export default function HomePage() {
   const [courses, setCourses] = useState<Course[]>([]);
   const [orgUuid, setOrgUuid] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+  const { theme } = useTheme();
+  // The retro theme boots into its terminal; `gui` switches to the grid.
+  const [gui, setGui] = useState(false);
 
   useEffect(() => {
     fetch("/api/courses")
@@ -50,7 +55,11 @@ export default function HomePage() {
           </div>
         )}
 
-        {!loading && !error && (
+        {!loading && !error && theme === "retro" && !gui && (
+          <RetroTerminal courses={courses} onGui={() => setGui(true)} />
+        )}
+
+        {!loading && !error && (theme !== "retro" || gui) && (
           <CoursesGrid courses={courses} orgUuid={orgUuid} />
         )}
       </main>

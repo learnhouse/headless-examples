@@ -7,7 +7,7 @@ import {
   useMemo,
   type ReactNode,
 } from "react";
-import { useParams } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { DEFAULT_THEME, THEMES, type ThemeId } from "@/lib/themes";
 
 interface ThemeContextValue {
@@ -20,14 +20,14 @@ function isThemeId(v: unknown): v is ThemeId {
   return typeof v === "string" && THEMES.some((t) => t.id === v);
 }
 
+// The first path segment picks the demo: /kids/... → "kids", /docs → "docs".
+// Each demo's CSS is scoped under html[data-theme="<id>"].
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const params = useParams();
-  const raw = params?.theme;
+  const pathname = usePathname();
   const resolved = useMemo<ThemeId | "landing">(() => {
-    const candidate = Array.isArray(raw) ? raw[0] : raw;
-    if (isThemeId(candidate)) return candidate;
-    return "landing";
-  }, [raw]);
+    const candidate = pathname?.split("/")[1];
+    return isThemeId(candidate) ? candidate : "landing";
+  }, [pathname]);
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", resolved);

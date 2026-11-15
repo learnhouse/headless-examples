@@ -1,183 +1,169 @@
+import { readdirSync } from "node:fs";
+import path from "node:path";
+import Image from "next/image";
 import Link from "next/link";
-import { THEMES } from "@/lib/themes";
+import PortalRow from "@/components/portal-cards";
+import DemoIcon from "@/components/demo-icon";
+import { SECTIONS, THEMES } from "@/lib/themes";
 
-const accent: Record<
-  string,
-  { bg: string; dot: string; text: string }
-> = {
-  kids: { bg: "bg-rose", dot: "#f43f5e", text: "#9f1239" },
-  mobile: { bg: "bg-blue", dot: "#0a84ff", text: "#1e40af" },
-  vr: { bg: "bg-cyan", dot: "#06b6d4", text: "#155e75" },
-  retro: { bg: "bg-emerald", dot: "#10b981", text: "#065f46" },
-  luxe: { bg: "bg-amber", dot: "#f59e0b", text: "#92400e" },
+/*
+ * LearnHouse Headless: the marketing page for building your own learning
+ * platform on LearnHouse. The demos are the proof: five sections, each a
+ * sliding row of mini cards with a real screenshot
+ * (scripts/capture-previews.mjs). Lingering on a card peeks at it.
+ */
+
+// Demos that already have a screenshot; the rest show their icon.
+function capturedPreviews(): string[] {
+  try {
+    return readdirSync(path.join(process.cwd(), "public/previews"))
+      .filter((f) => f.endsWith(".jpg"))
+      .map((f) => f.replace(/\.jpg$/, ""));
+  } catch {
+    return [];
+  }
+}
+
+const REPO_URL = "https://github.com/learnhouse/headless-examples";
+const DOCS_URL = "https://docs.learnhouse.app/developers";
+
+const SIGNUP_URL = "https://www.learnhouse.app/signup";
+
+export const metadata = {
+  title: "LearnHouse Headless: build your own learning platform",
+  description:
+    "LearnHouse runs courses, lessons, quizzes, progress and search. You build the learning experience on top, through the API. 50 open-source demos to start from.",
 };
 
-const blurb: Record<string, string> = {
-  kids: "Playful, neo-brutalist UI for children's learning platforms.",
-  mobile: "Live iOS preview inside a pixel-perfect iPhone frame.",
-  vr: "Real 3D living room with an Apple Vision Pro-style floating window.",
-  retro: "CRT phosphor terminal with scan lines and blinking cursor.",
-  luxe: "Editorial serif magazine for masterclasses and lifestyle courses.",
-};
+const STEPS = [
+  {
+    title: "Create in LearnHouse",
+    body: "Write courses in the LearnHouse editor: chapters, video, quizzes, flashcards, assignments, certificates.",
+    code: null,
+  },
+  {
+    title: "Fetch through the API",
+    body: "One call returns a whole course tree. Lessons arrive as structured JSON, ready to render anywhere.",
+    code: "GET /api/v1/courses/{uuid}/meta",
+  },
+  {
+    title: "Ship your own experience",
+    body: "Render it in your web app, a mobile app, a kiosk, a chat bot or a headset. Your brand, your interface.",
+    code: null,
+  },
+];
+
+const PROOF = [
+  { icon: "BracketsCurly", text: "REST API, JSON lessons" },
+  { icon: "GitBranch", text: "Open source, MIT starters" },
+  { icon: "CloudArrowUp", text: "LearnHouse Cloud or self-hosted" },
+];
 
 export default function LandingPage() {
-  return (
-    <div className="portal">
-      <div className="portal-pattern" aria-hidden="true" />
+  const previews = capturedPreviews();
+  const count = THEMES.length;
+  const sections = SECTIONS.map((sec) => ({ ...sec, demos: THEMES.filter((t) => t.section === sec.id) })).filter(
+    (sec) => sec.demos.length > 0
+  );
 
-      <header className="portal-nav">
-        <div className="portal-nav__brand">
-          <img
-            src="/learnhouse-dark.svg"
-            alt="LearnHouse"
-            className="portal-nav__logo"
-          />
-          <span className="portal-nav__divider" />
-          <span className="portal-nav__label">Demo portal</span>
-        </div>
-        <nav className="portal-nav__right">
-          <a
-            href="https://github.com/learnhouse"
-            className="portal-nav__link"
-          >
+  return (
+    <div className="pt">
+      <header className="pt-nav">
+        <a href="https://www.learnhouse.app" className="pt-nav__brand">
+          <Image src="/learnhouse-dark.svg" alt="LearnHouse" width={118} height={21} priority />
+          <span className="pt-nav__product">Headless</span>
+        </a>
+        <nav className="pt-nav__links" aria-label="Main">
+          <a href="#demos">Demos</a>
+          <Link href="/how">How</Link>
+          <a href={DOCS_URL} target="_blank" rel="noopener noreferrer">
+            Docs
+          </a>
+          <a href={REPO_URL} target="_blank" rel="noopener noreferrer">
             GitHub
           </a>
-          <a
-            href="https://learnhouse.app"
-            className="portal-nav__link"
-          >
-            learnhouse.app
+          <a href={SIGNUP_URL} className="pt-nav__cta">
+            Start building
           </a>
         </nav>
       </header>
 
-      <main className="portal-main">
-        <section className="portal-intro">
-          <span className="portal-intro__eyebrow">
-            <span className="portal-intro__dot" />
-            Frontend themes
-          </span>
-          <h1 className="portal-intro__title">
-            Five frontends, one API.
+      <main>
+        <section className="pt-hero">
+          <h1>
+            Build your own
+            <br />
+            learning platform.
           </h1>
-          <p className="portal-intro__sub">
-            LearnHouse is headless. Pick a theme below to see how the same
-            courses, chapters and lessons can be rendered in wildly different
-            experiences — every demo hits the same LearnHouse backend.
+          <p className="pt-hero__lede">
+            LearnHouse Headless gives you the engine: courses, lessons, quizzes, progress and search, served through an
+            API. You design everything your learners see, for any audience, on any screen.
           </p>
+          <div className="pt-hero__actions">
+            <a href="#demos" className="pt-btn pt-btn--solid">
+              Explore {count} demos
+            </a>
+            <Link href="/how" className="pt-btn">
+              How it works
+            </Link>
+          </div>
+          <ul className="pt-hero__proof">
+            {PROOF.map((p) => (
+              <li key={p.text}>
+                <DemoIcon name={p.icon} color="#000" size={18} />
+                {p.text}
+              </li>
+            ))}
+          </ul>
         </section>
 
-        <section className="portal-grid">
-          {THEMES.map((t) => {
-            const a = accent[t.id];
-            return (
-              <Link
-                key={t.id}
-                href={`/${t.id}`}
-                className="portal-card"
-              >
-                <div className={`portal-card__icon ${a.bg}`}>
-                  <span className="portal-card__emoji">{t.emoji}</span>
-                </div>
-                <div className="portal-card__body">
-                  <div className="portal-card__row">
-                    <h2 className="portal-card__title">{t.brandName}</h2>
-                    <span
-                      className="portal-card__pill"
-                      style={{ color: a.text, background: `${a.dot}14` }}
-                    >
-                      <span
-                        className="portal-card__pill-dot"
-                        style={{ background: a.dot }}
-                      />
-                      {t.tagline}
-                    </span>
-                  </div>
-                  <p className="portal-card__desc">{blurb[t.id]}</p>
-                  <div className="portal-card__footer">
-                    <span className="portal-card__theme">
-                      /{t.id}
-                    </span>
-                    <span className="portal-card__arrow">
-                      Open demo
-                      <svg
-                        width="14"
-                        height="14"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      >
-                        <line x1="5" y1="12" x2="19" y2="12" />
-                        <polyline points="12 5 19 12 12 19" />
-                      </svg>
-                    </span>
-                  </div>
-                </div>
-              </Link>
-            );
-          })}
+        <div id="demos" className="pt-demos">
+          <p className="pt-demos__intro">
+            Every demo below runs on the same LearnHouse organization and the same API. Point at one to look inside;
+            click to use it.
+          </p>
+          {sections.map((sec, i) => (
+            <section key={sec.id} className="pt-group" aria-labelledby={`pt-${sec.id}`}>
+              <div className="pt-group__head">
+                <h2 id={`pt-${sec.id}`}>{sec.title}</h2>
+                <p>{sec.note}</p>
+              </div>
+              <PortalRow demos={sec.demos} previews={previews} reverse={i % 2 === 1} speed={60 + i * 6} />
+            </section>
+          ))}
+        </div>
 
-          <a
-            href="https://university.learnhouse.io"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="portal-card portal-card--official"
-          >
-            <div className="portal-card__icon bg-slate">
-              <img
-                src="/learnhouse-icon.svg"
-                alt=""
-                className="portal-card__logo"
-              />
-            </div>
-            <div className="portal-card__body">
-              <div className="portal-card__row">
-                <h2 className="portal-card__title">LearnHouse University</h2>
-                <span
-                  className="portal-card__pill"
-                  style={{ color: "#334155", background: "#64748b14" }}
-                >
-                  <span
-                    className="portal-card__pill-dot"
-                    style={{ background: "#64748b" }}
-                  />
-                  Official
-                </span>
-              </div>
-              <p className="portal-card__desc">
-                The original LearnHouse UI — the battle-tested, feature-complete
-                platform running in production.
-              </p>
-              <div className="portal-card__footer">
-                <span className="portal-card__theme">
-                  university.learnhouse.io
-                </span>
-                <span className="portal-card__arrow">
-                  Visit
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                    <polyline points="15 3 21 3 21 9" />
-                    <line x1="10" y1="14" x2="21" y2="3" />
-                  </svg>
-                </span>
-              </div>
-            </div>
-          </a>
+        <section className="pt-how" aria-labelledby="pt-how-title">
+          <h2 id="pt-how-title">From course to custom platform</h2>
+          <ol className="pt-how__flow">
+            {STEPS.map((step) => (
+              <li key={step.title}>
+                <h3>{step.title}</h3>
+                <p>{step.body}</p>
+                {step.code && <code className="pt-how__code">{step.code}</code>}
+              </li>
+            ))}
+          </ol>
         </section>
 
+        <section className="pt-cta">
+          <h2>Your platform. Our engine.</h2>
+          <p>Start from the demo closest to what you need, connect your LearnHouse organization and ship.</p>
+          <div className="pt-hero__actions">
+            <a href={SIGNUP_URL} className="pt-btn pt-btn--solid">
+              Create a LearnHouse account
+            </a>
+            <a href={REPO_URL} target="_blank" rel="noopener noreferrer" className="pt-btn">
+              Get the starter code
+            </a>
+          </div>
+        </section>
       </main>
+
+      <footer className="pt-footer">
+        <span>LearnHouse Headless is part of LearnHouse, the open-source learning platform.</span>
+        <a href="https://www.learnhouse.app">learnhouse.app</a>
+      </footer>
     </div>
   );
 }

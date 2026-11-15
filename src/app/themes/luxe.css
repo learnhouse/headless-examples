@@ -278,11 +278,6 @@
   border-radius: 0;
 }
 
-[data-theme="luxe"] .av-embed {
-  border-radius: 0;
-  border: 1px solid rgba(26, 24, 22, 0.2);
-}
-
 [data-theme="luxe"] .av-progress__arrow {
   background: transparent;
   border: 1px solid #1a1816;
@@ -304,4 +299,125 @@
   font-family: var(--font-luxe), serif;
   font-style: italic;
   font-weight: 500;
+}
+
+/* ── Natively rendered lessons ── */
+[data-theme="luxe"] {
+  --lh-text: #1a1816;
+  --lh-muted: #6b6259;
+  --lh-bg: #fffdf8;
+  --lh-surface: #f3ecdd;
+  --lh-border: rgba(26, 24, 22, 0.18);
+  --lh-accent: #8b4513;
+  --lh-accent-contrast: #faf6ed;
+  --lh-radius: 0px;
+  --lh-font: var(--font-slab), Georgia, serif;
+  --lh-font-heading: var(--font-luxe), Georgia, serif;
+  --lh-size: 1.14rem;
+  --lh-leading: 1.8;
+}
+
+[data-theme="luxe"] .av-lesson {
+  border-radius: 0;
+  border: 1px solid rgba(26, 24, 22, 0.2);
+  padding: clamp(24px, 6vw, 64px);
+}
+[data-theme="luxe"] .av-lesson .lh-content > .lh-p:first-of-type::first-letter {
+  float: left;
+  font-family: var(--font-luxe), Georgia, serif;
+  font-size: 4.2em;
+  line-height: 0.82;
+  padding: 0.06em 0.12em 0 0;
+  color: #8b4513;
+}
+[data-theme="luxe"] .lh-h2 {
+  font-weight: 500;
+  font-style: italic;
+  font-size: 1.7em;
+}
+[data-theme="luxe"] .lh-quote {
+  font-family: var(--font-luxe), Georgia, serif;
+  font-size: 1.35em;
+  border-left: 0;
+  padding: 0.4em 0;
+  text-align: center;
+  color: #1a1816;
+  border-top: 1px solid #1a1816;
+  border-bottom: 1px solid #1a1816;
+}
+[data-theme="luxe"] .lh-quiz__btn,
+[data-theme="luxe"] .av-done {
+  border-radius: 0;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+}
+[data-theme="luxe"] .celebrate__piece { display: none; }
+[data-theme="luxe"] .celebrate__toast {
+  border-radius: 0;
+  background: #1a1816;
+  color: #faf6ed;
+  font-family: var(--font-luxe), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.3rem;
+}
+
+/* ── Issue contents (course page) ── */
+[data-theme="luxe"] .issue {
+  margin: 36px 0;
+  padding: clamp(20px, 5vw, 48px);
+  border-top: 3px double #1a1816;
+  border-bottom: 3px double #1a1816;
+}
+[data-theme="luxe"] .issue__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+[data-theme="luxe"] .issue__kicker {
+  font-size: 2.2rem;
+  font-style: italic;
+}
+[data-theme="luxe"] .issue__total {
+  font-family: var(--font-slab), Georgia, serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #8b4513;
+}
+[data-theme="luxe"] .issue__part + .issue__part { margin-top: 28px; }
+[data-theme="luxe"] .issue__part-title {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin: 0 0 10px;
+}
+[data-theme="luxe"] .issue__numeral { color: #8b4513; font-style: italic; letter-spacing: 0; min-width: 2.2em; }
+[data-theme="luxe"] .issue__list { list-style: none; margin: 0; padding: 0 0 0 calc(2.2em + 14px); }
+[data-theme="luxe"] .issue__empty { margin: 0 0 0 calc(2.2em + 14px); font-style: italic; opacity: 0.6; }
+[data-theme="luxe"] .issue__row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 8px 0;
+  font-family: var(--font-slab), Georgia, serif;
+  font-size: 1.08rem;
+}
+[data-theme="luxe"] .issue__row:hover .issue__title { color: #8b4513; }
+[data-theme="luxe"] .issue__row.is-read .issue__title { font-style: italic; opacity: 0.6; }
+[data-theme="luxe"] .issue__row.is-read .issue__title::after { content: " ✓"; color: #8b4513; font-style: normal; }
+[data-theme="luxe"] .issue__leader { flex: 1; border-bottom: 1px dotted rgba(26, 24, 22, 0.45); transform: translateY(-4px); min-width: 24px; }
+[data-theme="luxe"] .issue__meta { font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.7; white-space: nowrap; }
+[data-theme="luxe"] .issue__page { font-family: var(--font-luxe), Georgia, serif; font-style: italic; min-width: 2ch; text-align: right; }
+@media (max-width: 520px) {
+  [data-theme="luxe"] .issue__list { padding-left: 0; }
+  [data-theme="luxe"] .issue__page { display: none; }
 }

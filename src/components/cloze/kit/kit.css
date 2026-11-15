@@ -1,0 +1,140 @@
+/* Lesson sheet shared by the AI & experiments demos. Colours come from
+   each demo's --lh-* variables, so the sheet takes on the demo's look. */
+
+:is([data-theme="gameshow"], [data-theme="typing"], [data-theme="cloze"], [data-theme="focus"], [data-theme="wordcloud"]) .aik-sheet {
+  position: fixed;
+  inset: 0 0 0 auto;
+  margin: 0;
+  width: min(720px, 100vw);
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid var(--lh-border);
+  background: var(--lh-bg);
+  color: var(--lh-text);
+  box-shadow: -24px 0 60px -20px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+
+:is([data-theme="gameshow"], [data-theme="typing"], [data-theme="cloze"], [data-theme="focus"], [data-theme="wordcloud"]) .aik-sheet[open] {
+  display: flex;
+  animation: aik-slide 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:is([data-theme="gameshow"], [data-theme="typing"], [data-theme="cloze"], [data-theme="focus"], [data-theme="wordcloud"]) .aik-sheet::backdrop {
+  background: rgba(10, 12, 20, 0.45);
+  backdrop-filter: blur(2px);
+}
+
+@keyframes aik-slide {
+  from {
+    transform: translateX(40px);
+    opacity: 0;
+  }
+}
+
+:is([data-theme="gameshow"], [data-theme="typing"], [data-theme="cloze"], [data-theme="focus"], [data-theme="wordcloud"]) .aik-sheet__panel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 0;
+}
+
+:is([data-theme="gameshow"], [data-theme="typing"], [data-theme="cloze"], [data-theme="focus"], [data-theme="wordcloud"]) .aik-sheet__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 24px 16px;
+  border-bottom: 1px solid var(--lh-border);
+}
+
+:is([data-theme="gameshow"], [data-theme="typing"], [data-theme="cloze"], [data-theme="focus"], [data-theme="wordcloud"]) .aik-sheet__titles {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+:is([data-theme="gameshow"], [data-theme="typing"], [data-theme="cloze"], [data-theme="focus"], [data-theme="wordcloud"]) .aik-sheet__eyebrow,
+:is([data-theme="gameshow"], [data-theme="typing"], [data-theme="cloze"], [data-theme="focus"], [data-theme="wordcloud"]) .aik-sheet__chapter {
+  font-size: 0.78rem;
+  color: var(--lh-muted);
+  font-family: var(--lh-font);
+}
+
+:is([data-theme="gameshow"], [data-theme="typing"], [data-theme="cloze"], [data-theme="focus"], [data-theme="wordcloud"]) .aik-sheet__title {
+  margin: 0;
+  font-family: var(--lh-font-heading);
+  font-size: 1.35rem;
+  line-height: 1.25;
+  color: var(--lh-text);
+}
+
+:is([data-theme="gameshow"], [data-theme="typing"], [data-theme="cloze"], [data-theme="focus"], [data-theme="wordcloud"]) .aik-sheet__close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid var(--lh-border);
+  background: var(--lh-surface);
+  color: var(--lh-text);
+  cursor: pointer;
+}
+
+:is([data-theme="gameshow"], [data-theme="typing"], [data-theme="cloze"], [data-theme="focus"], [data-theme="wordcloud"]) .aik-sheet__close:hover {
+  border-color: var(--lh-accent);
+}
+
+:is([data-theme="gameshow"], [data-theme="typing"], [data-theme="cloze"], [data-theme="focus"], [data-theme="wordcloud"]) .aik-sheet__note {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 10px 24px;
+  font-size: 0.8rem;
+  color: var(--lh-muted);
+  background: var(--lh-surface);
+  border-bottom: 1px solid var(--lh-border);
+  font-family: var(--lh-font);
+}
+
+:is([data-theme="gameshow"], [data-theme="typing"], [data-theme="cloze"], [data-theme="focus"], [data-theme="wordcloud"]) .aik-sheet__body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 24px 24px 64px;
+}
+
+:is([data-theme="gameshow"], [data-theme="typing"], [data-theme="cloze"], [data-theme="focus"], [data-theme="wordcloud"]) .aik-sheet__empty {
+  color: var(--lh-muted);
+}
+
+:is([data-theme="gameshow"], [data-theme="typing"], [data-theme="cloze"], [data-theme="focus"], [data-theme="wordcloud"]) .aik-hit {
+  background: color-mix(in srgb, var(--lh-accent) 16%, transparent);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--lh-accent) 16%, transparent);
+  border-radius: 4px;
+  transition: background 0.4s;
+}
+
+@media (max-width: 640px) {
+  :is([data-theme="gameshow"], [data-theme="typing"], [data-theme="cloze"], [data-theme="focus"], [data-theme="wordcloud"]) .aik-sheet__head {
+    padding: 16px 16px 12px;
+  }
+  :is([data-theme="gameshow"], [data-theme="typing"], [data-theme="cloze"], [data-theme="focus"], [data-theme="wordcloud"]) .aik-sheet__note {
+    padding: 8px 16px;
+  }
+  :is([data-theme="gameshow"], [data-theme="typing"], [data-theme="cloze"], [data-theme="focus"], [data-theme="wordcloud"]) .aik-sheet__body {
+    padding: 18px 16px 72px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is([data-theme="gameshow"], [data-theme="typing"], [data-theme="cloze"], [data-theme="focus"], [data-theme="wordcloud"]) .aik-sheet[open] {
+    animation: none;
+  }
+}

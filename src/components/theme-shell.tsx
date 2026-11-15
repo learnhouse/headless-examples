@@ -1,32 +1,12 @@
 "use client";
 
 import { type ReactNode } from "react";
-import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useThemeMeta } from "./theme-provider";
+import BackToDemos from "./back-to-demos";
+import MobileTabBar from "./themes/mobile-tab-bar";
 
 const VRScene = dynamic(() => import("./vr-scene"), { ssr: false });
-
-function BackToDemos() {
-  return (
-    <Link href="/" className="demo-back">
-      <svg
-        width="14"
-        height="14"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <line x1="19" y1="12" x2="5" y2="12" />
-        <polyline points="12 19 5 12 12 5" />
-      </svg>
-      <span>All demos</span>
-    </Link>
-  );
-}
 
 export default function ThemeShell({ children }: { children: ReactNode }) {
   const meta = useThemeMeta();
@@ -53,6 +33,7 @@ export default function ThemeShell({ children }: { children: ReactNode }) {
               </span>
             </div>
             <div className="phone__screen">{children}</div>
+            <MobileTabBar />
             <div className="phone__home" />
           </div>
         </div>

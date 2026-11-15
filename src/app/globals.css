@@ -8,6 +8,58 @@
 @import "./themes/retro.css";
 @import "./themes/luxe.css";
 
+/* Standalone app demos, scoped the same way. */
+@import "./themes/docs.css";
+@import "./themes/onboarding.css";
+@import "./themes/reader.css";
+@import "./themes/practice.css";
+@import "./themes/slides.css";
+
+/* Second wave: 40 more demos across five sections. */
+@import "./themes/catalog.css";
+@import "./themes/cohort.css";
+@import "./themes/certify.css";
+@import "./themes/daily.css";
+@import "./themes/paths.css";
+@import "./themes/zine.css";
+@import "./themes/blueprint.css";
+@import "./themes/pixel.css";
+@import "./themes/notebook.css";
+@import "./themes/swiss.css";
+@import "./themes/widget.css";
+@import "./themes/chatbot.css";
+@import "./themes/digest.css";
+@import "./themes/extension.css";
+@import "./themes/wiki.css";
+@import "./themes/progress.css";
+@import "./themes/searchbox.css";
+@import "./themes/quizlet.css";
+@import "./themes/poster.css";
+@import "./themes/planner.css";
+@import "./themes/ask.css";
+@import "./themes/voice.css";
+@import "./themes/podcast.css";
+@import "./themes/tldr.css";
+@import "./themes/graph.css";
+@import "./themes/gameshow.css";
+@import "./themes/typing.css";
+@import "./themes/cloze.css";
+@import "./themes/focus.css";
+@import "./themes/wordcloud.css";
+@import "./themes/corporate.css";
+@import "./themes/school.css";
+@import "./themes/campus.css";
+@import "./themes/bootcamp.css";
+@import "./themes/clinic.css";
+@import "./themes/nonprofit.css";
+@import "./themes/retail.css";
+@import "./themes/civic.css";
+@import "./themes/creator.css";
+@import "./themes/factory.css";
+
+/* Natively rendered lessons (components/lesson). */
+@import "./lesson.css";
+
 /* ═══════════════════════════════════════════════
    LearnHouse Theme Demo — 5 frontends, one API
    ═══════════════════════════════════════════════ */
@@ -538,6 +590,15 @@ img {
   background: currentColor;
   opacity: 0.5;
 }
+.t-activity__dot.is-done {
+  width: 14px;
+  height: 14px;
+  opacity: 1;
+  background: var(--lh-success);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.4 14.6-4.2-4.2 1.4-1.4 2.8 2.8 5.6-5.6 1.4 1.4z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.4 14.6-4.2-4.2 1.4-1.4 2.8 2.8 5.6-5.6 1.4 1.4z'/%3E%3C/svg%3E") center / contain no-repeat;
+  margin: 0 -4px;
+}
 .t-activity__name {
   flex: 1;
 }
@@ -572,6 +633,25 @@ img {
   top: 80px;
   align-self: start;
 }
+.t-meter {
+  height: 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 12%, transparent);
+  overflow: hidden;
+}
+.t-meter > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--lh-accent);
+  transition: width 0.4s var(--ease-out);
+}
+.t-meter__label {
+  margin-top: 8px;
+  font-size: 13px;
+  opacity: 0.75;
+}
+
 .t-side-card {
   padding: 20px;
   background: rgba(0, 0, 0, 0.03);
@@ -1108,20 +1188,98 @@ img {
   white-space: nowrap;
 }
 
-.av-embed {
+.av-lesson {
   position: relative;
-  min-height: 540px;
+  min-width: 0;
+  padding: clamp(18px, 4vw, 40px);
   border-radius: 14px;
-  overflow: hidden;
-  background: #000;
-  border: 1px solid rgba(0, 0, 0, 0.1);
+  background: var(--lh-bg);
+  border: 1px solid var(--lh-border);
 }
-.av-embed iframe {
-  width: 100%;
-  height: 100%;
-  border: none;
+.av-lesson .lh-content {
+  max-width: 72ch;
+}
+.av-lesson__loading {
+  display: grid;
+  gap: 14px;
+}
+.av-lesson__line {
   display: block;
-  min-height: 540px;
+  height: 18px !important;
+  min-height: 0 !important;
+  border-radius: 6px;
+}
+.av-lesson__line--short {
+  width: 55%;
+}
+.av-lesson__done {
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--lh-border);
+}
+.av-done {
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--lh-border);
+  background: transparent;
+  color: var(--lh-text);
+  font-weight: 600;
+}
+.av-done.is-done {
+  background: var(--lh-success);
+  border-color: var(--lh-success);
+  color: #fff;
+}
+.av-progress__label {
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0.7;
+  white-space: nowrap;
+}
+
+/* Quiz celebration burst */
+.celebrate {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+}
+.celebrate__piece {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  width: 10px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--lh-accent);
+  opacity: 0;
+  animation: celebrate-fly 1.6s var(--ease-out) forwards;
+  animation-delay: calc(var(--i) * 18ms);
+}
+.celebrate__piece:nth-child(3n) { background: var(--lh-success); }
+.celebrate__piece:nth-child(4n) { background: var(--lh-warning); }
+.celebrate__toast {
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: var(--lh-text);
+  color: var(--lh-bg);
+  font-weight: 700;
+  animation: celebrate-toast 2.6s var(--ease-out) forwards;
+}
+@keyframes celebrate-fly {
+  0% { opacity: 1; transform: translate(-50%, 0) rotate(0); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--x)), 45vh) rotate(var(--r)); }
+}
+@keyframes celebrate-toast {
+  0% { opacity: 0; transform: translateY(12px) scale(0.96); }
+  12%, 80% { opacity: 1; transform: none; }
+  100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .celebrate__pieces { display: none; }
+  .celebrate__toast { animation-duration: 0.01s; animation-fill-mode: none; }
 }
 
 .av-bottomnav {
@@ -1154,6 +1312,12 @@ img {
   align-items: flex-end;
   text-align: right;
 }
+/* Both buttons share the row and shrink on narrow screens. */
+.av-bottomnav > * {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 50%;
+}
 .av-bottomnav__label {
   font-size: 0.68rem;
   text-transform: uppercase;
@@ -1167,6 +1331,125 @@ img {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  max-width: 260px;
+  max-width: min(260px, 100%);
 }
 
+
+/* ═══════════════════════
+   CONTINUE / SEARCH HITS / MY LEARNING
+   ═══════════════════════ */
+
+.t-resume {
+  margin: 0 0 24px;
+}
+.t-resume__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+.t-resume__item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  background: color-mix(in srgb, currentColor 4%, transparent);
+  transition: transform 0.2s var(--ease-out);
+}
+.t-resume__item:hover {
+  transform: translateY(-2px);
+}
+.t-resume__name {
+  font-weight: 700;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.t-resume__cta {
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--lh-accent);
+}
+
+.t-lesson-hits {
+  margin: -8px 0 28px;
+}
+.t-lesson-hits__list {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.t-lesson-hit {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+}
+.t-lesson-hit:hover {
+  border-color: var(--lh-accent);
+}
+.t-lesson-hit__name {
+  font-weight: 700;
+}
+.t-lesson-hit__ctx {
+  font-size: 13px;
+  opacity: 0.65;
+}
+
+.t-learning {
+  display: grid;
+  gap: 16px;
+}
+.t-learning__card {
+  display: grid;
+  grid-template-columns: 88px 1fr;
+  gap: 16px;
+  align-items: center;
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+}
+.t-learning__thumb {
+  width: 88px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 10px;
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+.t-learning__name {
+  font-weight: 800;
+  font-size: 1.05rem;
+}
+.t-learning__meta {
+  font-size: 13px;
+  opacity: 0.7;
+  margin: 4px 0 10px;
+}
+.t-learning__actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.t-learning__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.t-linkbtn {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  text-decoration: underline;
+}

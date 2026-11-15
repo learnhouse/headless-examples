@@ -668,6 +668,9 @@ export default function VRScene({ children }: { children: ReactNode }) {
     css3d.position.set(0, 1.62, -0.3);
     scene.add(css3d);
 
+    // The portal target is DOM that three.js just created, so it can only
+    // be handed to React from inside this effect.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setMountNode(uiInner);
 
     // ── Camera orbit/zoom state ─────────────────────

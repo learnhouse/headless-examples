@@ -161,15 +161,6 @@
   max-height: 220px;
 }
 
-[data-theme="mobile"] .av-embed {
-  min-height: 400px;
-  border-radius: 14px;
-}
-
-[data-theme="mobile"] .av-embed iframe {
-  min-height: 400px;
-}
-
 [data-theme="mobile"] .av-progress {
   background: #fff;
   border-radius: 10px;
@@ -177,4 +168,74 @@
 
 [data-theme="mobile"] .av-bottomnav__btn {
   background: #fff;
+}
+
+/* ── Natively rendered lessons ── */
+[data-theme="mobile"] {
+  --lh-text: #1c1c1e;
+  --lh-muted: #8e8e93;
+  --lh-bg: #ffffff;
+  --lh-surface: #f2f2f7;
+  --lh-border: #d1d1d6;
+  --lh-accent: #5e5ce6;
+  --lh-success: #34c759;
+  --lh-danger: #ff3b30;
+  --lh-warning: #ff9500;
+  --lh-radius: 12px;
+  --lh-size: 0.95rem;
+  --lh-leading: 1.55;
+}
+
+[data-theme="mobile"] .av-lesson {
+  padding: 16px;
+  border-radius: 14px;
+  border: 0;
+}
+
+/* ── Tab bar ── */
+[data-theme="mobile"] .phone__screen {
+  padding-bottom: 96px;
+}
+[data-theme="mobile"] .phone__tabs {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 8px 8px 22px;
+  border-radius: 0 0 42px 42px;
+  background: rgba(249, 249, 249, 0.86);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-top: 0.5px solid rgba(0, 0, 0, 0.15);
+}
+[data-theme="mobile"] .phone__tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 10px;
+  font-weight: 600;
+  color: #8e8e93;
+}
+[data-theme="mobile"] .phone__tab.is-active {
+  color: #5e5ce6;
+}
+[data-theme="mobile"] .phone__home {
+  background: #1c1c1e;
+}
+[data-theme="mobile"] .t-learning__card {
+  grid-template-columns: 64px 1fr;
+  background: #fff;
+  border: 0;
+}
+[data-theme="mobile"] .t-learning__thumb {
+  width: 64px;
+}
+[data-theme="mobile"] .t-lesson-hit,
+[data-theme="mobile"] .t-resume__item {
+  background: #fff;
+  border: 0;
 }

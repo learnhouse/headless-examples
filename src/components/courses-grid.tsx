@@ -2,8 +2,11 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { type Course, getThumbnailUrl, formatDate } from "@/lib/api";
+import { type Course, getThumbnailUrl, formatDate, parseTags } from "@/lib/api";
+import { useSearch } from "@/lib/client";
+import { useProgress } from "@/lib/progress";
 import { useTheme, useThemeMeta } from "./theme-provider";
+import ThemeNav from "./theme-nav";
 
 function AuthorAvatar({ author }: { author: Course["authors"][0] }) {
   const user = author.user;
@@ -38,13 +41,7 @@ function CourseCard({
     course.course_uuid,
     course.thumbnail_image
   );
-  const tags = course.tags
-    ? course.tags
-        .split(",")
-        .map((t) => t.trim())
-        .filter(Boolean)
-        .slice(0, 3)
-    : [];
+  const tags = parseTags(course.tags).slice(0, 3);
 
   const gradient = `t-gradient-${index % 6}`;
 
@@ -120,6 +117,10 @@ export default function CoursesGrid({
   const meta = useThemeMeta();
   const { theme } = useTheme();
   const themePrefix = `/${theme}`;
+  const { state, streak } = useProgress(theme);
+  const lessons = useSearch(search);
+  const resume = courses.filter((c) => state.lastActivity[c.course_uuid]).slice(0, 3);
+  const doneCount = Object.keys(state.completed).length;
 
   const filtered = courses.filter(
     (c) =>
@@ -140,11 +141,7 @@ export default function CoursesGrid({
             <div className="t-header__tag">{meta.tagline}</div>
           </div>
         </div>
-        <div className="t-header__nav">
-          <span className="t-pill">Catalog</span>
-          <span className="t-pill t-pill--muted">My learning</span>
-          <span className="t-pill t-pill--muted">Account</span>
-        </div>
+        <ThemeNav active="catalog" />
       </header>
 
       <section className="t-hero">
@@ -161,11 +158,35 @@ export default function CoursesGrid({
             <span className="t-stat__label">live</span>
           </div>
           <div className="t-stat">
-            <span className="t-stat__num">∞</span>
-            <span className="t-stat__label">possibilities</span>
+            <span className="t-stat__num">{doneCount}</span>
+            <span className="t-stat__label">lessons done</span>
           </div>
+          {streak > 0 && (
+            <div className="t-stat">
+              <span className="t-stat__num">{streak}</span>
+              <span className="t-stat__label">day streak</span>
+            </div>
+          )}
         </div>
       </section>
+
+      {resume.length > 0 && !search && (
+        <section className="t-resume" aria-label="Continue learning">
+          <div className="t-section-label">Continue learning</div>
+          <div className="t-resume__list">
+            {resume.map((c) => (
+              <Link
+                key={c.course_uuid}
+                href={`${themePrefix}/courses/${c.course_uuid}/activity/${state.lastActivity[c.course_uuid]}`}
+                className="t-resume__item"
+              >
+                <span className="t-resume__name">{c.name}</span>
+                <span className="t-resume__cta">Resume →</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       <div className="t-search">
         <svg
@@ -183,11 +204,35 @@ export default function CoursesGrid({
         </svg>
         <input
           type="text"
-          placeholder="Search courses…"
+          placeholder="Search courses and lessons…"
+          aria-label="Search courses and lessons"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
       </div>
+
+      {search.trim().length >= 3 && (lessons.data?.activities.length ?? 0) > 0 && (
+        <section className="t-lesson-hits" aria-label="Matching lessons">
+          <div className="t-section-label">
+            Lessons matching “{lessons.query}”
+          </div>
+          <ul className="t-lesson-hits__list">
+            {lessons.data!.activities.map((a) => (
+              <li key={a.activity_uuid}>
+                <Link
+                  href={`${themePrefix}/courses/${a.course_uuid}/activity/${a.activity_uuid}`}
+                  className="t-lesson-hit"
+                >
+                  <span className="t-lesson-hit__name">{a.name}</span>
+                  <span className="t-lesson-hit__ctx">
+                    {a.course_name} · {a.chapter_name}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <div className="t-grid">
         {filtered.length > 0 ? (

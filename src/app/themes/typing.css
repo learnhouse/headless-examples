@@ -1,0 +1,754 @@
+/* ─────────────────────────────────────────
+   Typist (typing demo). Quiet paper, slate ink,
+   a monospaced page. Scoped under [data-theme="typing"].
+   ───────────────────────────────────────── */
+
+[data-theme="typing"] {
+  --ty-bg: #f3f2ee;
+  --ty-paper: #fffefa;
+  --ty-ink: #1e293b;
+  --ty-ink-2: #334155;
+  --ty-muted: #64748b;
+  --ty-faint: #a3acb9;
+  --ty-line: #e2e0d8;
+  --ty-line-2: #d3d0c6;
+  --ty-slate: #475569;
+  --ty-slate-soft: #e8ebf0;
+  --ty-ok: #1e293b;
+  --ty-bad: #c2261d;
+  --ty-bad-soft: #fde4e1;
+  --ty-good: #15803d;
+  --ty-mono: var(--font-code), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ty-sans: var(--font-corporate), system-ui, sans-serif;
+
+  --lh-text: #1e293b;
+  --lh-muted: #64748b;
+  --lh-bg: #fffefa;
+  --lh-surface: #f3f2ee;
+  --lh-border: #e2e0d8;
+  --lh-accent: #475569;
+  --lh-font: var(--ty-sans);
+  --lh-font-heading: var(--ty-sans);
+}
+
+[data-theme="typing"] body {
+  background: var(--ty-bg);
+  color: var(--ty-ink);
+  font-family: var(--ty-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+[data-theme="typing"] :focus-visible {
+  outline: 2px solid var(--ty-slate);
+  outline-offset: 2px;
+}
+
+[data-theme="typing"] .ty-root {
+  min-height: 100vh;
+  overflow-x: clip;
+}
+
+[data-theme="typing"] .ty-skip {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  z-index: 10002;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--ty-ink);
+  color: #fff;
+  font-weight: 600;
+}
+
+[data-theme="typing"] .ty-skip:focus {
+  top: 16px;
+}
+
+[data-theme="typing"] .ty-demo-back {
+  top: auto;
+  left: auto;
+  right: 20px;
+  bottom: 20px;
+  font-family: var(--ty-sans);
+}
+
+[data-theme="typing"] .ty-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Header */
+
+[data-theme="typing"] .ty-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 24px;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 28px 24px 22px;
+  border-bottom: 1px solid var(--ty-line);
+}
+
+[data-theme="typing"] .ty-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 700 1.3rem var(--ty-mono);
+  letter-spacing: -0.02em;
+  color: var(--ty-ink);
+  padding-bottom: 6px;
+}
+
+[data-theme="typing"] .ty-brand svg {
+  color: var(--ty-slate);
+}
+
+[data-theme="typing"] .ty-pickers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  min-width: 0;
+}
+
+[data-theme="typing"] .ty-field {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+[data-theme="typing"] .ty-field span {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ty-muted);
+}
+
+[data-theme="typing"] .ty-field select {
+  appearance: none;
+  min-height: 40px;
+  width: 240px;
+  max-width: 100%;
+  padding: 8px 34px 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--ty-line-2);
+  background: var(--ty-paper)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2.5' stroke-linecap='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E")
+    no-repeat right 12px center;
+  color: var(--ty-ink);
+  font: 500 0.9rem var(--ty-sans);
+  text-overflow: ellipsis;
+}
+
+[data-theme="typing"] .ty-field--wide select {
+  width: 320px;
+}
+
+/* Main */
+
+[data-theme="typing"] .ty-main {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 32px 24px 120px;
+}
+
+[data-theme="typing"] .ty-msg {
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--ty-paper);
+  border: 1px solid var(--ty-line);
+  color: var(--ty-muted);
+}
+
+[data-theme="typing"] .ty-msg--error {
+  color: var(--ty-bad);
+  border-color: var(--ty-bad-soft);
+}
+
+[data-theme="typing"] .ty-linkbtn {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+[data-theme="typing"] .ty-skeleton {
+  display: grid;
+  gap: 14px;
+  max-width: 760px;
+  padding: 36px;
+  border-radius: 14px;
+  background: var(--ty-paper);
+  border: 1px solid var(--ty-line);
+}
+
+[data-theme="typing"] .ty-skeleton i {
+  height: 18px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #eceae3, #f6f5f1, #eceae3);
+  background-size: 200% 100%;
+  animation: ty-shimmer 1.3s linear infinite;
+}
+
+[data-theme="typing"] .ty-skeleton i:last-child {
+  width: 60%;
+}
+
+@keyframes ty-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+[data-theme="typing"] .ty-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 40px;
+  align-items: start;
+}
+
+[data-theme="typing"] .ty-where {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 18px;
+}
+
+[data-theme="typing"] .ty-where__chap,
+[data-theme="typing"] .ty-where__count {
+  font-size: 0.82rem;
+  color: var(--ty-muted);
+}
+
+[data-theme="typing"] .ty-where__title {
+  margin: 0;
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+/* The sheet of paper being typed on */
+
+[data-theme="typing"] .ty-sheet {
+  position: relative;
+  padding: 36px 40px;
+  border-radius: 14px;
+  background: var(--ty-paper);
+  border: 1px solid var(--ty-line);
+  box-shadow: 0 1px 0 #fff inset, 0 12px 36px -22px rgba(30, 41, 59, 0.35);
+  cursor: text;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+[data-theme="typing"] .ty-sheet.is-focused {
+  border-color: var(--ty-slate);
+  box-shadow: 0 0 0 3px var(--ty-slate-soft), 0 12px 36px -22px rgba(30, 41, 59, 0.35);
+}
+
+[data-theme="typing"] .ty-sheet.is-done {
+  cursor: default;
+}
+
+[data-theme="typing"] .ty-text {
+  margin: 0;
+  font: 400 1.32rem/1.95 var(--ty-mono);
+  color: var(--ty-faint);
+  overflow-wrap: break-word;
+  user-select: none;
+}
+
+[data-theme="typing"] .ty-ch {
+  position: relative;
+  border-radius: 2px;
+}
+
+[data-theme="typing"] .ty-ch.is-ok {
+  color: var(--ty-ok);
+}
+
+[data-theme="typing"] .ty-ch.is-bad {
+  color: var(--ty-bad);
+  background: var(--ty-bad-soft);
+  text-decoration: underline wavy var(--ty-bad);
+  text-underline-offset: 5px;
+}
+
+[data-theme="typing"] .ty-ch.is-bad.is-space {
+  box-shadow: inset 0 -3px 0 var(--ty-bad);
+}
+
+[data-theme="typing"] .ty-ch.is-caret::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 0.18em;
+  bottom: 0.12em;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--ty-slate);
+  animation: ty-blink 1.05s steps(1) infinite;
+}
+
+@keyframes ty-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* The real input sits over the page, invisible, so taps focus it and
+   phone keyboards open. */
+[data-theme="typing"] .ty-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  resize: none;
+  border: 0;
+  padding: 0;
+  font-size: 16px;
+  color: transparent;
+  background: transparent;
+  caret-color: transparent;
+  cursor: text;
+}
+
+[data-theme="typing"] .ty-hint {
+  position: absolute;
+  left: 50%;
+  bottom: -14px;
+  transform: translateX(-50%);
+  padding: 5px 12px;
+  border-radius: 99px;
+  background: var(--ty-ink);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+[data-theme="typing"] .ty-bar {
+  height: 3px;
+  margin: 26px 2px 0;
+  border-radius: 3px;
+  background: var(--ty-line);
+  overflow: hidden;
+}
+
+[data-theme="typing"] .ty-bar__fill {
+  height: 100%;
+  background: var(--ty-slate);
+  transition: width 0.12s linear;
+}
+
+[data-theme="typing"] .ty-live {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px 36px;
+  margin: 18px 0 0;
+}
+
+[data-theme="typing"] .ty-live dt,
+[data-theme="typing"] .ty-result__stats dt {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ty-muted);
+}
+
+[data-theme="typing"] .ty-live dd {
+  margin: 2px 0 0;
+  font: 700 1.6rem/1.1 var(--ty-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+[data-theme="typing"] .ty-live small {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--ty-muted);
+  margin-left: 2px;
+}
+
+[data-theme="typing"] .ty-ghost {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: none;
+  color: var(--ty-muted);
+  font: 500 0.85rem var(--ty-sans);
+  cursor: pointer;
+}
+
+[data-theme="typing"] .ty-ghost:hover:not(:disabled) {
+  border-color: var(--ty-line-2);
+  color: var(--ty-ink);
+}
+
+[data-theme="typing"] .ty-ghost:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+[data-theme="typing"] kbd {
+  padding: 1px 5px;
+  border-radius: 4px;
+  border: 1px solid var(--ty-line-2);
+  border-bottom-width: 2px;
+  font: 0.7rem var(--ty-mono);
+  color: var(--ty-muted);
+}
+
+/* Result */
+
+[data-theme="typing"] .ty-result {
+  margin-top: 20px;
+  padding: 24px 26px;
+  border-radius: 14px;
+  background: var(--ty-ink);
+  color: #f8fafc;
+  animation: ty-rise 0.35s var(--ease-out);
+}
+
+@keyframes ty-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+[data-theme="typing"] .ty-result__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+[data-theme="typing"] .ty-result__wpm {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font: 700 3.4rem/1 var(--ty-mono);
+}
+
+[data-theme="typing"] .ty-result__wpm span {
+  font: 500 0.95rem var(--ty-sans);
+  color: #cbd5e1;
+}
+
+[data-theme="typing"] .ty-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 99px;
+  background: #fef3c7;
+  color: #78350f;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+[data-theme="typing"] .ty-result__stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+  padding: 16px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+[data-theme="typing"] .ty-result__stats dt {
+  color: #94a3b8;
+}
+
+[data-theme="typing"] .ty-result__stats dd {
+  margin: 4px 0 0;
+  font: 700 1.25rem var(--ty-mono);
+}
+
+[data-theme="typing"] .ty-result__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+[data-theme="typing"] .ty-result__end {
+  font-size: 0.9rem;
+  color: #cbd5e1;
+  margin-right: 8px;
+}
+
+[data-theme="typing"] .ty-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 9px 16px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: transparent;
+  color: #f8fafc;
+  font: 600 0.9rem var(--ty-sans);
+  cursor: pointer;
+}
+
+[data-theme="typing"] .ty-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="typing"] .ty-btn--primary {
+  background: #f8fafc;
+  border-color: #f8fafc;
+  color: var(--ty-ink);
+}
+
+[data-theme="typing"] .ty-btn--primary:hover {
+  background: #e2e8f0;
+}
+
+[data-theme="typing"] .ty-result :focus-visible {
+  outline-color: #f8fafc;
+}
+
+[data-theme="typing"] .ty-foot {
+  margin: 22px 0 0;
+  font-size: 0.8rem;
+  color: var(--ty-muted);
+}
+
+/* Sidebar */
+
+[data-theme="typing"] .ty-side {
+  display: grid;
+  gap: 20px;
+}
+
+[data-theme="typing"] .ty-panel {
+  padding: 18px;
+  border-radius: 12px;
+  background: var(--ty-paper);
+  border: 1px solid var(--ty-line);
+}
+
+[data-theme="typing"] .ty-panel__title {
+  margin: 0 0 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ty-muted);
+}
+
+[data-theme="typing"] .ty-panel__empty {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ty-muted);
+  line-height: 1.5;
+}
+
+[data-theme="typing"] .ty-passages {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+  max-height: 340px;
+  overflow-y: auto;
+}
+
+[data-theme="typing"] .ty-passage {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 10px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: none;
+  color: var(--ty-ink-2);
+  text-align: left;
+  font: 0.84rem/1.4 var(--ty-sans);
+  cursor: pointer;
+}
+
+[data-theme="typing"] .ty-passage svg {
+  margin-top: 2px;
+  color: var(--ty-faint);
+}
+
+[data-theme="typing"] .ty-passage .ty-passage__ok {
+  color: var(--ty-good);
+}
+
+[data-theme="typing"] .ty-passage:hover {
+  background: var(--ty-bg);
+}
+
+[data-theme="typing"] .ty-passage.is-current {
+  background: var(--ty-slate-soft);
+  border-color: #cbd2dc;
+  color: var(--ty-ink);
+}
+
+[data-theme="typing"] .ty-passage__text {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+[data-theme="typing"] .ty-passage__len {
+  font: 0.72rem var(--ty-mono);
+  color: var(--ty-faint);
+  margin-top: 2px;
+}
+
+[data-theme="typing"] .ty-best {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 8px;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+[data-theme="typing"] .ty-best svg {
+  color: #b45309;
+}
+
+[data-theme="typing"] .ty-best span {
+  font-weight: 400;
+  color: var(--ty-muted);
+}
+
+[data-theme="typing"] .ty-spark {
+  display: block;
+  width: 100%;
+  height: 48px;
+  color: var(--ty-slate);
+  margin-bottom: 8px;
+}
+
+[data-theme="typing"] .ty-runs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+[data-theme="typing"] .ty-runs li {
+  display: grid;
+  grid-template-columns: auto auto auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: 6px;
+  padding: 7px 0;
+  border-top: 1px solid var(--ty-line);
+  font-size: 0.82rem;
+}
+
+[data-theme="typing"] .ty-runs__wpm {
+  font: 700 1rem var(--ty-mono);
+}
+
+[data-theme="typing"] .ty-runs__unit {
+  color: var(--ty-muted);
+}
+
+[data-theme="typing"] .ty-runs__acc {
+  margin-left: 6px;
+  font-family: var(--ty-mono);
+  color: var(--ty-ink-2);
+}
+
+[data-theme="typing"] .ty-runs__name {
+  text-align: right;
+  color: var(--ty-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Small screens */
+
+@media (max-width: 960px) {
+  [data-theme="typing"] .ty-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  [data-theme="typing"] .ty-top {
+    padding: 20px 16px 16px;
+  }
+  [data-theme="typing"] .ty-pickers {
+    width: 100%;
+  }
+  [data-theme="typing"] .ty-field,
+  [data-theme="typing"] .ty-field select,
+  [data-theme="typing"] .ty-field--wide select {
+    width: 100%;
+  }
+  [data-theme="typing"] .ty-main {
+    padding: 22px 16px 110px;
+  }
+  [data-theme="typing"] .ty-sheet {
+    padding: 22px 18px;
+  }
+  [data-theme="typing"] .ty-text {
+    font-size: 1.06rem;
+    line-height: 1.85;
+  }
+  [data-theme="typing"] .ty-live {
+    gap: 10px 22px;
+  }
+  [data-theme="typing"] .ty-live dd {
+    font-size: 1.3rem;
+  }
+  [data-theme="typing"] .ty-ghost {
+    margin-left: 0;
+  }
+  [data-theme="typing"] .ty-result {
+    padding: 20px 18px;
+  }
+  [data-theme="typing"] .ty-result__wpm {
+    font-size: 2.6rem;
+  }
+  [data-theme="typing"] .ty-result__stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  [data-theme="typing"] .ty-demo-back {
+    right: 12px;
+    bottom: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme="typing"] .ty-ch.is-caret::before,
+  [data-theme="typing"] .ty-skeleton i,
+  [data-theme="typing"] .ty-result {
+    animation: none;
+  }
+  [data-theme="typing"] .ty-bar__fill {
+    transition: none;
+  }
+}

@@ -200,12 +200,6 @@
 [data-theme="retro"] .av-sidebar,
 [data-theme="retro"] .av-progress,
 [data-theme="retro"] .av-bottomnav__btn,
-[data-theme="retro"] .av-embed {
-  background: transparent;
-  border: 1px solid #4aff7a;
-  border-radius: 0;
-}
-
 [data-theme="retro"] .av-progress__arrow {
   background: transparent;
   border: 1px solid #4aff7a;
@@ -231,3 +225,109 @@
 [data-theme="retro"] .av-bottomnav {
   border-top-color: #4aff7a;
 }
+
+/* ── Natively rendered lessons ── */
+[data-theme="retro"] {
+  --lh-text: #4aff7a;
+  --lh-muted: #2fa84f;
+  --lh-bg: #0a120a;
+  --lh-surface: #0f1d0f;
+  --lh-border: #1f6b33;
+  --lh-accent: #4aff7a;
+  --lh-accent-contrast: #0a120a;
+  --lh-success: #4aff7a;
+  --lh-danger: #ff5f56;
+  --lh-warning: #ffd23f;
+  --lh-radius: 0px;
+  --lh-font: var(--font-retro), "Courier New", monospace;
+  --lh-font-mono: var(--font-retro), "Courier New", monospace;
+  --lh-size: 1.2rem;
+  --lh-leading: 1.45;
+}
+
+[data-theme="retro"] .av-lesson {
+  background: transparent;
+  border: 1px solid #4aff7a;
+  border-radius: 0;
+}
+[data-theme="retro"] .lh-h::before { content: "## "; opacity: 0.6; }
+[data-theme="retro"] .lh-h1::before { content: "# "; }
+[data-theme="retro"] .lh-ul { list-style: none; padding-left: 1.2em; }
+[data-theme="retro"] .lh-ul > .lh-li::before { content: "* "; margin-left: -1.2em; }
+[data-theme="retro"] .lh-callout__icon { color: #0a120a; border-radius: 0; }
+[data-theme="retro"] .lh-quiz__answer.is-selected,
+[data-theme="retro"] .lh-quiz__answer.is-correct { color: #0a120a; background: #4aff7a; }
+[data-theme="retro"] .lh-flip__back { color: #0a120a; }
+[data-theme="retro"] .lh-img { filter: grayscale(1) sepia(1) hue-rotate(70deg) saturate(3) contrast(1.1); }
+[data-theme="retro"] .celebrate__piece { border-radius: 0; width: 8px; height: 8px; }
+[data-theme="retro"] .celebrate__toast {
+  border-radius: 0;
+  background: #0a120a;
+  color: #4aff7a;
+  border: 1px solid #4aff7a;
+  box-shadow: 0 0 24px rgba(74, 255, 122, 0.4);
+  font-weight: 400;
+  font-size: 1.4rem;
+}
+
+/* ── Terminal (home) ── */
+[data-theme="retro"] .term {
+  border: 1px solid #4aff7a;
+  box-shadow: 0 0 0 1px rgba(74, 255, 122, 0.15), 0 0 40px rgba(74, 255, 122, 0.12) inset;
+  background: rgba(5, 12, 5, 0.85);
+  display: flex;
+  flex-direction: column;
+  min-height: 70vh;
+}
+[data-theme="retro"] .term__bar {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 14px;
+  background: #4aff7a;
+  color: #0a120a;
+  letter-spacing: 0.1em;
+}
+[data-theme="retro"] .term__screen {
+  flex: 1;
+  padding: 16px 18px;
+  overflow-y: auto;
+  max-height: 68vh;
+  font-size: 1.25rem;
+  line-height: 1.35;
+  text-shadow: 0 0 6px rgba(74, 255, 122, 0.55);
+}
+[data-theme="retro"] .term__line { white-space: pre-wrap; word-break: break-word; }
+[data-theme="retro"] .term__line--cmd { opacity: 0.75; }
+[data-theme="retro"] .term__line--dim { opacity: 0.55; }
+[data-theme="retro"] .term__line--hi { color: #b6ffc8; }
+[data-theme="retro"] .term__line--err { color: #ff5f56; text-shadow: 0 0 6px rgba(255, 95, 86, 0.5); }
+[data-theme="retro"] .term__input-row { display: flex; gap: 8px; align-items: center; }
+[data-theme="retro"] .term__prompt { white-space: nowrap; }
+[data-theme="retro"] .term__input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  color: inherit;
+  font: inherit;
+  caret-color: #4aff7a;
+  text-shadow: inherit;
+}
+[data-theme="retro"] .term__hints {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 14px;
+  border-top: 1px dashed #1f6b33;
+}
+[data-theme="retro"] .term__hint {
+  background: transparent;
+  border: 1px solid #1f6b33;
+  color: #4aff7a;
+  padding: 2px 10px;
+  font-family: inherit;
+  font-size: 1.05rem;
+}
+[data-theme="retro"] .term__hint:hover,
+[data-theme="retro"] .term__hint:focus-visible { background: #4aff7a; color: #0a120a; outline: none; }

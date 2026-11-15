@@ -8,22 +8,30 @@ import {
   getThumbnailUrl,
   formatDate,
   getActivityTypeLabel,
+  parseTags,
 } from "@/lib/api";
+import { useProgress } from "@/lib/progress";
 import { useTheme, useThemeMeta } from "./theme-provider";
+import QuestMap from "./themes/quest-map";
+import IssueContents from "./themes/issue-contents";
+import { PixelStageSelect } from "./themes/pixel-quest";
 
 function ChapterBlock({
   chapter,
   index,
   courseUuid,
   themePrefix,
+  isDone,
 }: {
   chapter: Chapter;
   index: number;
   courseUuid: string;
   themePrefix: string;
+  isDone: (uuid: string) => boolean;
 }) {
   const [open, setOpen] = useState(index === 0);
   const total = chapter.activities.length;
+  const done = chapter.activities.filter((a) => isDone(a.activity_uuid)).length;
 
   return (
     <div className="t-chapter">
@@ -34,7 +42,7 @@ function ChapterBlock({
         </div>
         <div className="t-chapter__right">
           <span className="t-chapter__count">
-            {total} {total === 1 ? "lesson" : "lessons"}
+            {done > 0 ? `${done}/${total}` : total} {total === 1 ? "lesson" : "lessons"}
           </span>
           <span className={`t-chevron ${open ? "is-open" : ""}`}>
             <svg
@@ -58,7 +66,10 @@ function ChapterBlock({
             chapter.activities.map((a) => {
               const content = (
                 <>
-                  <span className="t-activity__dot" />
+                  <span
+                    className={`t-activity__dot ${isDone(a.activity_uuid) ? "is-done" : ""}`}
+                    aria-label={isDone(a.activity_uuid) ? "Completed" : undefined}
+                  />
                   <span className="t-activity__name">{a.name}</span>
                   <span className="t-activity__type">
                     {getActivityTypeLabel(a.activity_type)}
@@ -125,12 +136,14 @@ export default function CourseDetailView({
     (sum, ch) => sum + ch.activities.length,
     0
   );
-  const tags = course.tags
-    ? course.tags
-        .split(",")
-        .map((t) => t.trim())
-        .filter(Boolean)
-    : [];
+  const tags = parseTags(course.tags);
+  const { isDone, courseProgress, state } = useProgress(theme);
+  const progress = courseProgress(
+    course.chapters.flatMap((c) => c.activities.map((a) => a.activity_uuid))
+  );
+  const resumeUuid = state.lastActivity[course.course_uuid];
+  // Second-wave themes draw their own meta markers in CSS, so skip the emoji.
+  const plainMeta = ["zine", "blueprint", "pixel", "notebook", "swiss"].includes(theme);
   // `learnings` arrives from the API as a JSON-encoded array of
   // `{id, text, emoji}` objects (legacy installs may use a plain
   // comma-separated string — handle both shapes).
@@ -150,8 +163,11 @@ export default function CourseDetailView({
               if (item && typeof item === "object" && "text" in item) {
                 const text = String(item.text ?? "").trim();
                 if (!text) return null;
+                // A checkmark emoji would double the list's own ✓ marker.
                 const emoji =
-                  typeof item.emoji === "string" ? item.emoji : undefined;
+                  typeof item.emoji === "string" && !/^(✅|✔️?|☑️?|✓)$/u.test(item.emoji.trim())
+                    ? item.emoji
+                    : undefined;
                 return { text, emoji };
               }
               return null;
@@ -203,9 +219,9 @@ export default function CourseDetailView({
           <p className="t-detail-hero__desc">{course.description}</p>
         )}
         <div className="t-detail-hero__meta">
-          <span>📅 {formatDate(course.creation_date)}</span>
-          <span>📚 {course.chapters.length} chapters</span>
-          <span>▶ {totalActivities} lessons</span>
+          <span>{plainMeta ? "" : "📅 "}{formatDate(course.creation_date)}</span>
+          <span>{plainMeta ? "" : "📚 "}{course.chapters.length} chapters</span>
+          <span>{plainMeta ? "" : "▶ "}{totalActivities} lessons</span>
         </div>
       </section>
 
@@ -232,7 +248,11 @@ export default function CourseDetailView({
             </div>
           </div>
 
-          {course.chapters.length > 0 && (
+          {theme === "kids" && <QuestMap course={course} />}
+          {theme === "luxe" && <IssueContents course={course} />}
+          {theme === "pixel" && <PixelStageSelect course={course} />}
+
+          {course.chapters.length > 0 && theme !== "luxe" && (
             <div className="t-chapters">
               <div className="t-section-label">Course content</div>
               {course.chapters.map((ch, i) => (
@@ -242,6 +262,7 @@ export default function CourseDetailView({
                   index={i}
                   courseUuid={course.course_uuid}
                   themePrefix={themePrefix}
+                  isDone={isDone}
                 />
               ))}
             </div>
@@ -316,6 +337,24 @@ export default function CourseDetailView({
             </div>
           )}
 
+          {totalActivities > 0 && (
+            <div className="t-side-card">
+              <div className="t-side-card__label">Your progress</div>
+              <div
+                className="t-meter"
+                role="progressbar"
+                aria-valuenow={progress.percent}
+                aria-valuemin={0}
+                aria-valuemax={100}
+              >
+                <span style={{ width: `${progress.percent}%` }} />
+              </div>
+              <div className="t-meter__label">
+                {progress.done} of {progress.total} lessons · {progress.percent}%
+              </div>
+            </div>
+          )}
+
           {(() => {
             const firstActivity = course.chapters
               .flatMap((c) => c.activities)
@@ -329,10 +368,14 @@ export default function CourseDetailView({
             }
             return (
               <Link
-                href={`${themePrefix}/courses/${course.course_uuid}/activity/${firstActivity.activity_uuid}`}
+                href={`${themePrefix}/courses/${course.course_uuid}/activity/${resumeUuid || firstActivity.activity_uuid}`}
                 className="t-enroll"
               >
-                Start learning →
+                {progress.percent === 100
+                  ? "Review course →"
+                  : resumeUuid
+                    ? "Continue learning →"
+                    : "Start learning →"}
               </Link>
             );
           })()}

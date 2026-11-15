@@ -1,0 +1,462 @@
+/* ─────────────────────────────────────────
+   Poster demo: an A4 course poster with a QR
+   code per chapter, shown on a desk, printed
+   as a clean single page.
+   Scoped under [data-theme="poster"].
+   ───────────────────────────────────────── */
+
+[data-theme="poster"] {
+  --ps-desk: #3b2f26;
+  --ps-ink: #14161a;
+  --ps-muted: #5f6672;
+  --ps-font: var(--font-mobile), system-ui, sans-serif;
+  --ps-body: var(--font-corporate), system-ui, sans-serif;
+}
+
+[data-theme="poster"] body {
+  background: var(--ps-desk);
+  color: var(--ps-ink);
+  font-family: var(--ps-body);
+}
+
+[data-theme="poster"] :focus-visible {
+  outline: 2px solid #f6c453;
+  outline-offset: 2px;
+}
+
+[data-theme="poster"] .ps-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+[data-theme="poster"] .ps-demo-back {
+  top: auto;
+  left: auto;
+  bottom: 18px;
+  right: 18px;
+}
+
+/* ── Controls ── */
+
+[data-theme="poster"] .ps-controls {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px 22px;
+  padding: 12px 20px;
+  background: rgba(28, 22, 18, 0.86);
+  backdrop-filter: blur(8px);
+  color: #f3ece4;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.85rem;
+}
+
+[data-theme="poster"] .ps-controls__group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+[data-theme="poster"] .ps-controls label,
+[data-theme="poster"] .ps-controls legend {
+  float: left;
+  margin-right: 10px;
+  padding: 0;
+  color: #c9bcae;
+  font-weight: 600;
+}
+
+[data-theme="poster"] .ps-controls select {
+  height: 36px;
+  max-width: 260px;
+  padding: 0 10px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 9px;
+  background: #2a211b;
+  color: #fff;
+  font: inherit;
+}
+
+[data-theme="poster"] .ps-palette { gap: 8px; }
+
+[data-theme="poster"] .ps-controls .ps-swatch {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+  cursor: pointer;
+}
+
+[data-theme="poster"] .ps-swatch input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+[data-theme="poster"] .ps-swatch:has(input:checked) {
+  box-shadow: 0 0 0 2px #2a211b, 0 0 0 4px #f3ece4;
+}
+
+[data-theme="poster"] .ps-swatch:has(input:focus-visible) {
+  outline: 2px solid #f6c453;
+  outline-offset: 5px;
+}
+
+[data-theme="poster"] .ps-print {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 9px;
+  background: #f6c453;
+  color: #2a1d10;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+[data-theme="poster"] .ps-print:hover:not(:disabled) { background: #ffd370; }
+[data-theme="poster"] .ps-print:disabled { opacity: 0.5; cursor: default; }
+
+/* ── Desk ── */
+
+[data-theme="poster"] .ps-desk {
+  display: grid;
+  place-items: center;
+  min-height: calc(100vh - 61px);
+  padding: 48px 20px 90px;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 40%, rgba(255, 220, 170, 0.14), transparent 70%),
+    repeating-linear-gradient(
+      93deg,
+      rgba(0, 0, 0, 0.05) 0 2px,
+      transparent 2px 9px,
+      rgba(255, 255, 255, 0.025) 9px 10px,
+      transparent 10px 23px
+    ),
+    linear-gradient(180deg, #4a3a2e, #33281f);
+}
+
+[data-theme="poster"] .ps-msg {
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.3);
+  color: #f3ece4;
+}
+
+/* ── The sheet (all sizes in container units so screen and print match) ── */
+
+[data-theme="poster"] .ps-sheet {
+  --ps-accent: #1f2937;
+  --ps-soft: #eef0f3;
+  position: relative;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  width: min(760px, 100%);
+  aspect-ratio: 210 / 297;
+  padding: 0;
+  background: #fffefb;
+  color: var(--ps-ink);
+  box-shadow:
+    0 1px 1px rgba(0, 0, 0, 0.2),
+    0 30px 60px -20px rgba(0, 0, 0, 0.55),
+    0 12px 24px -12px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+}
+
+/* Two strips of tape */
+[data-theme="poster"] .ps-sheet::before,
+[data-theme="poster"] .ps-sheet::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: -1.2cqw;
+  width: 14cqw;
+  height: 4.2cqw;
+  background: rgba(244, 236, 214, 0.78);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+[data-theme="poster"] .ps-sheet::before { left: 5cqw; transform: rotate(-6deg); }
+[data-theme="poster"] .ps-sheet::after { right: 5cqw; transform: rotate(5deg); }
+
+[data-theme="poster"] .ps-sheet__head {
+  padding: 8cqw 7cqw 4.5cqw;
+  background: var(--ps-accent);
+  color: #fff;
+}
+
+[data-theme="poster"] .ps-sheet__org {
+  margin: 0 0 2.2cqw;
+  font-family: var(--ps-font);
+  font-size: 1.7cqw;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+[data-theme="poster"] .ps-sheet__title {
+  margin: 0;
+  font-family: var(--ps-font);
+  font-size: 7.4cqw;
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+
+[data-theme="poster"] .ps-sheet__desc {
+  max-width: 64ch;
+  margin: 2.6cqw 0 0;
+  font-size: 2.1cqw;
+  line-height: 1.4;
+  opacity: 0.88;
+}
+
+[data-theme="poster"] .ps-sheet__stats {
+  margin: 2.4cqw 0 0;
+  font-family: var(--ps-font);
+  font-size: 1.7cqw;
+  font-weight: 600;
+  opacity: 0.75;
+}
+
+[data-theme="poster"] .ps-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  gap: 2.6cqw;
+  margin: 0;
+  padding: 4.5cqw 7cqw 3cqw;
+  list-style: none;
+  min-height: 0;
+}
+
+/* Seven chapters or more: four rows, a shorter header, smaller codes and type */
+[data-theme="poster"] .ps-sheet--dense .ps-sheet__head { padding: 6.5cqw 7cqw 3.6cqw; }
+[data-theme="poster"] .ps-sheet--dense .ps-sheet__title { font-size: 6.2cqw; }
+[data-theme="poster"] .ps-sheet--dense .ps-sheet__desc { margin-top: 2cqw; font-size: 1.9cqw; }
+[data-theme="poster"] .ps-sheet--dense .ps-sheet__foot { padding-bottom: 3.6cqw; }
+
+[data-theme="poster"] .ps-grid--dense {
+  gap: 2cqw;
+  padding-top: 3.5cqw;
+}
+
+[data-theme="poster"] .ps-cell {
+  display: flex;
+  gap: 2.6cqw;
+  align-items: flex-start;
+  min-height: 0;
+  padding: 2.6cqw;
+  border: 0.25cqw solid #e6e3dc;
+  border-radius: 1.6cqw;
+  overflow: hidden;
+}
+
+[data-theme="poster"] .ps-grid--dense .ps-cell { padding: 2cqw; gap: 2.2cqw; }
+[data-theme="poster"] .ps-grid--dense .ps-qr { width: 13cqw; height: 13cqw; }
+[data-theme="poster"] .ps-grid--dense .ps-cell__name { font-size: 2.2cqw; }
+[data-theme="poster"] .ps-grid--dense .ps-cell__lessons,
+[data-theme="poster"] .ps-grid--dense .ps-cell__note { margin-top: 0.9cqw; font-size: 1.4cqw; line-height: 1.3; }
+[data-theme="poster"] .ps-grid--dense .ps-cell__lessons li + li { margin-top: 0.2cqw; }
+
+[data-theme="poster"] .ps-cell--all {
+  background: var(--ps-soft);
+  border-color: transparent;
+}
+
+[data-theme="poster"] .ps-qr {
+  flex: none;
+  width: 17cqw;
+  height: 17cqw;
+  border-radius: 0.6cqw;
+}
+
+[data-theme="poster"] .ps-qr--error {
+  display: grid;
+  place-items: center;
+  padding: 1cqw;
+  background: #fde8e8;
+  color: #9b1c1c;
+  font-size: 1.3cqw;
+}
+
+[data-theme="poster"] .ps-cell__text { min-width: 0; }
+
+[data-theme="poster"] .ps-cell__num {
+  display: block;
+  color: var(--ps-accent);
+  font-family: var(--ps-font);
+  font-size: 1.5cqw;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+[data-theme="poster"] .ps-cell__name {
+  margin: 0.8cqw 0 0;
+  font-family: var(--ps-font);
+  font-size: 2.6cqw;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+
+[data-theme="poster"] .ps-cell__lessons {
+  margin: 1.3cqw 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 1.55cqw;
+  line-height: 1.35;
+  color: var(--ps-muted);
+}
+
+[data-theme="poster"] .ps-cell__lessons li {
+  position: relative;
+  padding-left: 1.6cqw;
+}
+
+[data-theme="poster"] .ps-cell__lessons li + li { margin-top: 0.4cqw; }
+
+[data-theme="poster"] .ps-cell__lessons li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 0.7cqw;
+  height: 0.7cqw;
+  border-radius: 50%;
+  background: var(--ps-accent);
+  opacity: 0.5;
+}
+
+[data-theme="poster"] .ps-cell__note {
+  margin: 1.3cqw 0 0;
+  font-size: 1.55cqw;
+  line-height: 1.35;
+  color: var(--ps-muted);
+}
+
+[data-theme="poster"] .ps-sheet__foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 3cqw;
+  margin: 0 7cqw;
+  padding: 2.4cqw 0 4.5cqw;
+  border-top: 0.25cqw solid var(--ps-accent);
+  font-size: 1.6cqw;
+  color: var(--ps-muted);
+}
+
+[data-theme="poster"] .ps-sheet__scan {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.2cqw;
+}
+
+[data-theme="poster"] .ps-sheet__scan svg {
+  flex: none;
+  font-size: 2.6cqw;
+  color: var(--ps-accent);
+}
+
+[data-theme="poster"] .ps-sheet__host {
+  font-family: var(--font-code), ui-monospace, monospace;
+  white-space: nowrap;
+}
+
+/* Loading sheet */
+[data-theme="poster"] .ps-sheet--loading {
+  gap: 4cqw;
+  padding: 8cqw 7cqw;
+}
+
+[data-theme="poster"] .ps-sheet--loading span {
+  border-radius: 1.5cqw;
+  background: linear-gradient(90deg, #f1eee8, #faf8f4, #f1eee8);
+  background-size: 200% 100%;
+  animation: ps-shimmer 1.3s linear infinite;
+}
+
+[data-theme="poster"] .ps-sheet--loading span:nth-child(1) { height: 26cqw; }
+[data-theme="poster"] .ps-sheet--loading span:nth-child(2) { height: 40cqw; }
+[data-theme="poster"] .ps-sheet--loading span:nth-child(3) { height: 40cqw; }
+
+@keyframes ps-shimmer {
+  to { background-position: -200% 0; }
+}
+
+@media (max-width: 600px) {
+  [data-theme="poster"] .ps-controls { position: static; gap: 10px 16px; padding: 12px; }
+  [data-theme="poster"] .ps-controls select { max-width: 200px; }
+  [data-theme="poster"] .ps-desk { padding: 24px 12px 90px; min-height: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme="poster"] .ps-sheet--loading span { animation: none; }
+}
+
+/* ── Print: one clean A4 page, nothing else ── */
+
+@page ps-a4 {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@media print {
+  [data-theme="poster"] body {
+    background: #fff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  [data-theme="poster"] .ps-controls,
+  [data-theme="poster"] .ps-demo-back,
+  [data-theme="poster"] .ps-msg,
+  [data-theme="poster"] nextjs-portal {
+    display: none !important;
+  }
+
+  [data-theme="poster"] .ps-desk {
+    display: block;
+    min-height: 0;
+    padding: 0;
+    background: none;
+  }
+
+  [data-theme="poster"] .ps-sheet {
+    page: ps-a4;
+    width: 210mm;
+    height: 296mm; /* a hair under 297mm so no blank second page */
+    aspect-ratio: auto;
+    margin: 0;
+    box-shadow: none;
+    break-inside: avoid;
+  }
+
+  [data-theme="poster"] .ps-sheet::before,
+  [data-theme="poster"] .ps-sheet::after {
+    display: none;
+  }
+}
