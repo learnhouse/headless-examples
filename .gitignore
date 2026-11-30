@@ -43,3 +43,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+functions/_shells.generated.json
+.dev.vars
+dist
+.astro
+.wrangler
+src/generated

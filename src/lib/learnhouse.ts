@@ -1,5 +1,3 @@
-import "server-only";
-
 import type {
   ActivityDetail,
   Certification,
@@ -11,8 +9,9 @@ import type {
 /**
  * Server-side LearnHouse client.
  *
- * Every demo talks to LearnHouse through this module, via the Next.js
- * route handlers in src/app/api. The API token never reaches the browser.
+ * Every demo talks to LearnHouse through this module, via the Cloudflare
+ * Pages Functions in functions/api (server only). The API token never
+ * reaches the browser.
  * Responses are cached in memory for a short time so a demo stays snappy
  * even when the backend is slow or far away.
  */

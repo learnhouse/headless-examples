@@ -1,0 +1,38 @@
+---
+// Every page of src/app (the old Next.js App Router tree), rendered with its
+// layouts. Dynamic segments:
+// - [theme]: one page per theme demo;
+// - anything else (course and lesson ids): one shell per route, served for
+//   every id by functions/[[path]].ts and filled in from the URL.
+import Document from "../layouts/Document.astro";
+import { renderPage, type RouteModule } from "../lh/render";
+import { paramPlaceholder } from "../lh/route-context";
+import { routes, shellPath } from "../lh/routes";
+
+export async function getStaticPaths() {
+  const { routes, shellPath } = await import("../lh/routes");
+  return routes().map((r) => {
+    const path = shellPath(r.pattern);
+    return { params: { path: path === "/" ? undefined : path.slice(1) }, props: { route: r } };
+  });
+}
+
+type Route = ReturnType<typeof routes>[number];
+const { route } = Astro.props as { route: Route };
+const params: Record<string, string> = {};
+for (const name of route.dynamic) params[name] = paramPlaceholder(name);
+Object.assign(params, route.fixed);
+
+const [page, ...layouts] = (await Promise.all([route.page(), ...route.layouts.map((l) => l())])) as RouteModule[];
+const pathname = route.dynamic.reduce((p, name) => p.replace(`[${name}]`, paramPlaceholder(name)), route.pattern);
+const rendered = await renderPage({
+  page,
+  layouts: layouts as RouteModule[],
+  params,
+  pathname,
+  pattern: route.pattern,
+  shell: route.dynamic.length > 0,
+});
+void shellPath;
+---
+<Document page={rendered} pathname={pathname} />

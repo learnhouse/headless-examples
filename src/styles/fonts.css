@@ -1,0 +1,31 @@
+/* The root layout's next/font families, self-hosted from Fontsource.
+   Same CSS variables as before (set on <html> by next/font). */
+@import "@fontsource-variable/nunito/wght.css";
+@import "@fontsource-variable/inter/wght.css";
+@import "@fontsource-variable/space-grotesk/wght.css";
+@import "@fontsource-variable/orbitron/wght.css";
+@import "@fontsource/vt323/400.css";
+@import "@fontsource-variable/playfair-display/wght.css";
+@import "@fontsource-variable/wix-madefor-text/wght.css";
+@import "@fontsource/space-mono/400.css";
+@import "@fontsource/space-mono/700.css";
+@import "@fontsource/zilla-slab/400.css";
+@import "@fontsource/zilla-slab/500.css";
+@import "@fontsource/zilla-slab/600.css";
+@import "@fontsource/zilla-slab/700.css";
+@import "@fontsource/zilla-slab/400-italic.css";
+@import "@fontsource/zilla-slab/500-italic.css";
+@import "@fontsource/zilla-slab/600-italic.css";
+@import "@fontsource/zilla-slab/700-italic.css";
+
+:root {
+  --font-kids: "Nunito Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-corporate: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mobile: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-vr: "Orbitron Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-retro: "VT323", ui-monospace, monospace;
+  --font-luxe: "Playfair Display Variable", ui-serif, Georgia, serif;
+  --font-landing: "Wix Madefor Text Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-code: "Space Mono", ui-monospace, monospace;
+  --font-slab: "Zilla Slab", ui-serif, Georgia, serif;
+}

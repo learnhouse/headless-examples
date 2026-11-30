@@ -1,0 +1,44 @@
+---
+import "../styles/fonts.css";
+import "@/app/globals.css";
+// Imported by a client component (the AI kit sheet); scoped to its demos.
+import "@/components/cloze/kit/kit.css";
+import type { RenderedPage } from "../lh/render";
+import { THEMES } from "@/lib/themes";
+
+interface Props {
+  page: RenderedPage;
+  pathname: string;
+}
+const { page, pathname } = Astro.props;
+
+// Each demo's CSS is scoped under html[data-theme="<id>"]; set it in the HTML
+// so the page doesn't start in the landing theme (ThemeProvider keeps it).
+const first = pathname.split("/")[1];
+const theme = THEMES.some((t) => t.id === first) ? first : "landing";
+
+// Dev only: the React Fast Refresh preamble (pages render React themselves,
+// not through Astro's React renderer, which would add it).
+const refreshPreamble = `import RefreshRuntime from "/@react-refresh";
+RefreshRuntime.injectIntoGlobalHook(window);
+window.$RefreshReg$ = () => {};
+window.$RefreshSig$ = () => (type) => type;
+window.__vite_plugin_react_preamble_installed__ = true;`;
+---
+<!doctype html>
+<html lang="en" data-theme={theme}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {import.meta.env.DEV && <script type="module" is:inline set:html={refreshPreamble} />}
+    <Fragment set:html={page.head} />
+  </head>
+  <body>
+    <Fragment set:html={page.body} />
+    <script type="application/json" id="lh-page" set:html={page.pageData} />
+    <script>
+      import { boot } from "../lh/islands/client";
+      boot();
+    </script>
+  </body>
+</html>

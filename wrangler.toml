@@ -1,0 +1,17 @@
+# Cloudflare Pages project "demos" (demos.learnhouse.app).
+# Static pages in dist/ (Astro); functions/ holds the API proxy and the
+# course/lesson page router. Secret: LEARNHOUSE_API_TOKEN (dashboard).
+name = "demos"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Build and runtime variables (not secrets). Cloudflare Pages reads them from
+# here when this file exists.
+[vars]
+NODE_VERSION = "24"
+LEARNHOUSE_API_URL = "https://api.learnhouse.io"
+LEARNHOUSE_ORG_SLUG = "university"
+LEARNHOUSE_ORG_UUID = "org_d657f455-b8ba-4fd0-88ac-1d15b637c3a0"
+NEXT_PUBLIC_EMBED_URL = "https://university.learnhouse.io"
+NEXT_PUBLIC_ORG_SLUG = "university"
