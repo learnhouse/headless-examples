@@ -54,14 +54,37 @@ export function authHeaders(): HeadersInit {
   return API_TOKEN ? { Authorization: `Bearer ${API_TOKEN}` } : {};
 }
 
+const RETRY_STATUS = new Set([502, 503, 504]);
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+/**
+ * GET from LearnHouse. Gateway errors and dropped connections are retried
+ * twice with a short backoff: on Cloudflare a cold isolate has no cache yet,
+ * so a burst of page loads would otherwise surface the API's brief blips.
+ */
 async function request<T>(path: string, timeoutMs = 20_000): Promise<T> {
   const url = `${API_URL}/api/v1${path}`;
-  const res = await fetch(url, {
-    headers: authHeaders(),
-    signal: AbortSignal.timeout(timeoutMs),
-    cache: "no-store",
-  });
-  if (!res.ok) {
+  for (let attempt = 0; ; attempt++) {
+    let res: Response;
+    try {
+      res = await fetch(url, {
+        headers: authHeaders(),
+        signal: AbortSignal.timeout(timeoutMs),
+        cache: "no-store",
+      });
+    } catch (err) {
+      if (attempt < 2 && !(err instanceof Error && err.name === "TimeoutError")) {
+        await sleep(300 * (attempt + 1) ** 2);
+        continue;
+      }
+      throw err;
+    }
+    if (res.ok) return res.json() as Promise<T>;
+    if (attempt < 2 && RETRY_STATUS.has(res.status)) {
+      await res.body?.cancel();
+      await sleep(300 * (attempt + 1) ** 2);
+      continue;
+    }
     const body = await res.text().catch(() => "");
     throw new LearnHouseError(
       `LearnHouse API responded with ${res.status}`,
@@ -70,7 +93,6 @@ async function request<T>(path: string, timeoutMs = 20_000): Promise<T> {
       body.slice(0, 500) || undefined
     );
   }
-  return res.json() as Promise<T>;
 }
 
 /**
@@ -173,7 +195,7 @@ export async function getCourseContent(
     const queue = [...list];
     // Small worker pool so a big course doesn't open 50 sockets at once.
     await Promise.all(
-      Array.from({ length: Math.min(6, queue.length) }, async () => {
+      Array.from({ length: Math.min(4, queue.length) }, async () => {
         while (queue.length) {
           const uuid = queue.shift()!;
           try {
