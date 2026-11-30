@@ -92,13 +92,15 @@ The AI & experiments demos run entirely in the browser over the real lesson text
 
 ## Getting started
 
-Requires Node.js 20+ and [Bun](https://bun.com) (or npm/pnpm/yarn).
+Requires Node.js 22+ and [Bun](https://bun.com) (or npm/pnpm/yarn).
 
 ```bash
 bun install
-cp .env.example .env.local   # then fill in your values
-bun dev --port 3100          # 3000 is usually taken by LearnHouse itself
+cp .env.example .dev.vars   # then fill in your values
+bun run dev                 # http://localhost:3100 (3000 is usually taken by LearnHouse itself)
 ```
+
+`bun run build` makes the static site in `dist/`; `bun run preview` serves it with the Cloudflare Pages Functions (wrangler), as in production.
 
 Open http://localhost:3100. The landing page is a switcher: point at a demo to preview a real screenshot of it, click to open it.
 
@@ -112,7 +114,7 @@ Screenshots land in `public/previews/`.
 
 The demos are built and tested against the **LearnHouse University** courses (LearnHouse Essentials, Course Creation Mastery, AI, Podcasts, Boards, Analytics…), which use every block type: videos, screenshots, quizzes, flashcards and callouts. Point them at any organization; courses with empty lessons simply show an empty-lesson note.
 
-Typography follows the LearnHouse marketing site: Wix Madefor Text, Space Mono and Zilla Slab (Google Fonts via `next/font`).
+Typography follows the LearnHouse marketing site: Wix Madefor Text, Space Mono and Zilla Slab (self-hosted from Fontsource, see `src/styles/fonts.css`).
 
 ## Environment variables
 
@@ -126,9 +128,11 @@ Typography follows the LearnHouse marketing site: Wix Madefor Text, Space Mono a
 
 If you use a token, it needs **read** rights on courses, chapters, activities and search. Nothing in these demos writes to LearnHouse.
 
-The server caches every upstream response (fresh for 60s, then served stale while it refreshes in the background) and warms all courses on the first visit, so only the very first page load waits on LearnHouse.
+The API functions cache every upstream response in memory (fresh for 60s, then served stale while they refresh in the background).
 
 ## How it fits together
+
+The site is an [Astro](https://astro.build) static build on Cloudflare Pages. The demos are React; their pages keep the Next.js App Router layout in `src/app` (folders are routes, `layout.tsx` wraps the pages below it, `[name]` folders are dynamic) and are rendered by Astro at build time.
 
 ```
 src/
@@ -139,15 +143,21 @@ src/
     progress.ts        Learner progress in localStorage (see below)
     themes.ts          Demo registry used by the portal and the theme provider
   app/
-    api/               Route handlers proxying LearnHouse (the browser only talks to these)
     page.tsx           Portal
-    [theme]/           Shared pages for the five creative themes
-    docs/ onboarding/ reader/ practice/ slides/   The product demos
+    [theme]/           Shared pages for the creative themes
+    docs/ onboarding/ reader/ practice/ slides/ …   The demos
     themes/*.css       One stylesheet per demo, scoped under html[data-theme="<id>"]
     lesson.css         Neutral lesson styles, themed through --lh-* CSS variables
   components/
     lesson/            LessonContent + ActivityBody: native rendering of any activity
+  pages/[...path].astro  Renders every page of src/app
+  lh/                  The renderer: 'use client' components become islands that hydrate in the browser
+functions/
+  api/                 Cloudflare Pages Functions proxying LearnHouse (the browser only talks to these)
+  [[path]].ts          Serves course and lesson URLs from their page shell
 ```
+
+Pages with a course or lesson id in the URL are built once per route as a shell (`/practice/__courseUuid.html`); `functions/[[path]].ts` serves it for every id and the page reads the id from the URL.
 
 ### API calls used
 
@@ -168,6 +178,10 @@ API tokens act for the organization, not for a learner, so a headless frontend o
 ### Rendering lessons
 
 `<ActivityBody>` renders any activity: dynamic lessons through `<LessonContent>` (TipTap JSON → React with `lh-*` classes), YouTube and hosted video, PDFs. Assignments, SCORM and other types that need LearnHouse's runtime link out to it. Style lessons per demo by setting `--lh-text`, `--lh-accent`, `--lh-font` and friends on a parent element.
+
+## Deploying
+
+Cloudflare Pages project `demos` (demos.learnhouse.app). Every push to `main` deploys; pull requests get a preview URL. Settings are in `wrangler.toml`; the API token is the `LEARNHOUSE_API_TOKEN` secret on the project.
 
 ## License
 

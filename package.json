@@ -3,28 +3,40 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
+    "dev": "astro dev --port 3100",
+    "build": "node scripts/images.mjs && astro build",
+    "preview": "wrangler pages dev dist --port 3100",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
+    "@astrojs/react": "^7.1.9",
+    "@fontsource-variable/inter": "^5",
+    "@fontsource-variable/nunito": "^5",
+    "@fontsource-variable/orbitron": "^5",
+    "@fontsource-variable/playfair-display": "^5",
+    "@fontsource-variable/space-grotesk": "^5",
+    "@fontsource-variable/wix-madefor-text": "^5",
+    "@fontsource/space-mono": "^5",
+    "@fontsource/vt323": "^5",
+    "@fontsource/zilla-slab": "^5",
     "@phosphor-icons/react": "^2.1.10",
-    "next": "^16.2.6",
+    "astro": "^7.4.13",
     "react": "19.2.6",
     "react-dom": "19.2.6",
-    "server-only": "^0.0.1",
     "three": "^0.183.2"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261129.1",
+    "@playwright/test": "^1.57",
     "@tailwindcss/postcss": "^4",
-    "@types/node": "^20",
+    "@types/node": "^24",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@types/three": "^0.183.1",
-    "eslint": "^9",
-    "eslint-config-next": "16.2.6",
+    "sharp": "^0.34",
     "tailwindcss": "^4",
-    "typescript": "^5"
-  }
+    "typescript": "^5",
+    "wrangler": "^4.169.1"
+  },
+  "type": "module"
 }
