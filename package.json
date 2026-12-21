@@ -20,7 +20,7 @@
     "@fontsource/vt323": "^5",
     "@fontsource/zilla-slab": "^5",
     "@phosphor-icons/react": "^2.1.10",
-    "astro": "^7.4.13",
+    "astro": "^7.5.2",
     "react": "19.2.6",
     "react-dom": "19.2.6",
     "three": "^0.183.2"
@@ -33,10 +33,14 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@types/three": "^0.183.1",
-    "sharp": "^0.34",
+    "sharp": "^0.34.5",
     "tailwindcss": "^4",
     "typescript": "^5",
     "wrangler": "^4.169.1"
   },
-  "type": "module"
+  "type": "module",
+  "overrides": {
+    "undici@7.30.2": "7.30.4",
+    "ws@8.21.0": "8.23.0"
+  }
 }
