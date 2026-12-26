@@ -13,12 +13,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: oven-sh/setup-bun@v2
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v4.4.0
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2.2.0
+      - uses: actions/setup-node@v4.4.0
         with:
           node-version: 24
       - run: bun install --frozen-lockfile
+      - run: bun test src
       - run: bun run build
       - run: bunx playwright install --with-deps chromium
       - run: bunx playwright test

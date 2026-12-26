@@ -64,6 +64,7 @@ export interface DocNode {
 /** Full activity record from GET /api/v1/activities/{uuid}. */
 export interface ActivityDetail {
   id: number;
+  course_id: number;
   name: string;
   activity_type: string;
   activity_sub_type: string;
