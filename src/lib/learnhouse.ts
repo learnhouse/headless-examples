@@ -22,6 +22,11 @@ export const API_URL = (
 const API_TOKEN = process.env.LEARNHOUSE_API_TOKEN || "";
 export const ORG_SLUG = process.env.LEARNHOUSE_ORG_SLUG || "default";
 const ENV_ORG_UUID = process.env.LEARNHOUSE_ORG_UUID || "";
+/**
+ * The functions in functions/api answer anyone, and a token can read drafts.
+ * So drafts stay out unless this is switched on, for a private preview.
+ */
+const INCLUDE_UNPUBLISHED = process.env.LEARNHOUSE_INCLUDE_UNPUBLISHED === "true";
 
 // Fresh for a minute; after that the stale copy is still served while a
 // background refresh runs, so pages never wait on a slow upstream twice.
@@ -137,22 +142,44 @@ function cached<T>(path: string): Promise<T> {
   return store(path, request<T>(path)).value as Promise<T>;
 }
 
-export function listCourses(): Promise<Course[]> {
-  return cached<Course[]>(
-    `/courses/org_slug/${ORG_SLUG}/page/1/limit/50?include_unpublished=true`
+const COURSE_LIMIT = 50;
+
+/** Same answer for a draft as for an id that doesn't exist. */
+function visible<T extends { published?: boolean }>(item: T): T {
+  if (!INCLUDE_UNPUBLISHED && item.published === false) {
+    throw new LearnHouseError("LearnHouse API responded with 404", 404, "");
+  }
+  return item;
+}
+
+export async function listCourses(): Promise<Course[]> {
+  const courses = await cached<Course[]>(
+    `/courses/org_slug/${ORG_SLUG}/page/1/limit/${COURSE_LIMIT}?include_unpublished=${INCLUDE_UNPUBLISHED}`
   );
+  return INCLUDE_UNPUBLISHED ? courses : courses.filter((c) => c.published !== false);
 }
 
 /** Course record plus its full chapter → activity tree, in one request. */
 export async function getCourse(courseUuid: string): Promise<CourseStructure> {
-  const data = await cached<CourseStructure>(
-    `/courses/${id(courseUuid)}/meta?with_unpublished_activities=true&slim=true`
+  const data = visible(
+    await cached<CourseStructure>(
+      `/courses/${id(courseUuid)}/meta?with_unpublished_activities=${INCLUDE_UNPUBLISHED}&slim=true`
+    )
   );
   return { ...data, org_uuid: data.org_uuid || ENV_ORG_UUID };
 }
 
-export function getActivity(activityUuid: string): Promise<ActivityDetail> {
-  return cached<ActivityDetail>(`/activities/${id(activityUuid)}`);
+export async function getActivity(activityUuid: string): Promise<ActivityDetail> {
+  const activity = visible(await cached<ActivityDetail>(`/activities/${id(activityUuid)}`));
+  if (!INCLUDE_UNPUBLISHED) {
+    // A finished lesson can sit in a course that is still a draft. The list
+    // only settles that when it holds every course.
+    const courses = await listCourses();
+    if (courses.length < COURSE_LIMIT && !courses.some((c) => c.id === activity.course_id)) {
+      visible({ published: false });
+    }
+  }
+  return activity;
 }
 
 export function searchOrg(query: string, limit = 10): Promise<SearchResults> {
@@ -162,7 +189,8 @@ export function searchOrg(query: string, limit = 10): Promise<SearchResults> {
   );
 }
 
-export function getCertifications(courseUuid: string): Promise<Certification[]> {
+export async function getCertifications(courseUuid: string): Promise<Certification[]> {
+  await getCourse(courseUuid); // 404 for a draft
   return cached<Certification[]>(`/certifications/course/${id(courseUuid)}`);
 }
 

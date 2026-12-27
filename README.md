@@ -122,6 +122,7 @@ Typography follows the LearnHouse marketing site: Wix Madefor Text, Space Mono a
 | --- | --- | --- |
 | `LEARNHOUSE_API_URL` | yes | Your LearnHouse backend, e.g. `http://127.0.0.1:1338`. |
 | `LEARNHOUSE_API_TOKEN` | no | An `lh_…` API token, needed for private or unpublished content. Public courses are read without one. Server-side only, never sent to the browser. |
+| `LEARNHOUSE_INCLUDE_UNPUBLISHED` | no | Set to `true` to also show draft courses and lessons (needs a token). Off by default: the API functions answer anyone who can open the site, so only use it on a private preview. |
 | `LEARNHOUSE_ORG_SLUG` | yes | The organization whose content is shown. |
 | `LEARNHOUSE_ORG_UUID` | no | Read from the first course when unset. |
 | `NEXT_PUBLIC_EMBED_URL` / `NEXT_PUBLIC_ORG_SLUG` | no | LearnHouse frontend used for "Open in LearnHouse" links on assignments and other activity types that need its runtime. |
